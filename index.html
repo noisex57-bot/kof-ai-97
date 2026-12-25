@@ -1,0 +1,2026 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>THE KING OF AI 97 · 圣诞星穹祭</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;700;900&display=swap');
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100vw;
+            height: 100dvh;
+            overflow: hidden;
+            background: #060314;
+            color: #fef3c7;
+            font-family: 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+            touch-action: manipulation;
+        }
+        .safe-pad {
+            padding-left: env(safe-area-inset-left, 0px);
+            padding-right: env(safe-area-inset-right, 0px);
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+        }
+        .no-scroll::-webkit-scrollbar { display: none; }
+        .no-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .view {
+            display: none;
+            width: 100%;
+            height: 100%;
+            min-height: 0;
+            overflow: hidden;
+        }
+        .view.active {
+            display: flex;
+            flex-direction: column;
+            animation: viewIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        .subview-pad {
+            padding: 12px 16px 20px;
+            gap: 10px;
+        }
+        @keyframes viewIn {
+            from { opacity: 0; transform: scale(0.985) translateY(6px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.86) translateY(10px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-pop > div {
+            animation: popIn 0.24s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+        }
+        @keyframes cardFlip {
+            0% { opacity: 0; transform: perspective(600px) rotateY(90deg) scale(0.85); }
+            100% { opacity: 1; transform: perspective(600px) rotateY(0deg) scale(1); }
+        }
+        .gacha-card { animation: cardFlip 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
+        @keyframes starBurst {
+            0% { transform: scale(0.2); opacity: 0; }
+            40% { transform: scale(1.25); opacity: 1; }
+            100% { transform: scale(2.1); opacity: 0; }
+        }
+        .star-burst { animation: starBurst 0.65s ease-out forwards; }
+
+        .aurora-bg {
+            position: relative;
+            background: linear-gradient(135deg, #060314 0%, #140933 45%, #07192b 100%);
+        }
+        .panel {
+            background: rgba(15, 10, 32, 0.86);
+            border: 1.5px solid rgba(251, 191, 36, 0.38);
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(8px);
+        }
+        .hub-btn {
+            background: linear-gradient(145deg, rgba(30, 20, 58, 0.9), rgba(14, 10, 32, 0.92));
+            border: 1.5px solid rgba(251, 191, 36, 0.45);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+            transition: transform 0.12s ease, border-color 0.15s ease;
+        }
+        .hub-btn:active { transform: scale(0.96); }
+        .arcade-shadow {
+            text-shadow: 0 2px 0 #78350f, 0 4px 14px rgba(251, 191, 36, 0.5);
+        }
+        .gacha-tab.active {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.45), rgba(236, 72, 153, 0.45)) !important;
+            border-color: #fde047 !important;
+            color: #fef08a !important;
+            box-shadow: 0 0 14px rgba(251, 191, 36, 0.45);
+        }
+        .sel-card.active-p1 {
+            border-color: #38bdf8 !important;
+            box-shadow: 0 0 14px rgba(56, 189, 248, 0.65);
+            background: rgba(14, 116, 144, 0.35) !important;
+        }
+        .sel-card.active-p2 {
+            border-color: #f43f5e !important;
+            box-shadow: 0 0 14px rgba(244, 63, 94, 0.65);
+            background: rgba(159, 18, 57, 0.35) !important;
+        }
+        .hp-fill {
+            transition: none !important;
+        }
+        .joy-base {
+            position: relative;
+            width: 112px;
+            height: 112px;
+            border-radius: 9999px;
+            background: radial-gradient(circle at center, rgba(15, 23, 42, 0.55), rgba(2, 6, 23, 0.78));
+            border: 2px solid rgba(251, 191, 36, 0.55);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55), inset 0 0 16px rgba(56, 189, 248, 0.2);
+            touch-action: none;
+        }
+        .joy-knob {
+            position: absolute;
+            width: 48px;
+            height: 48px;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 9999px;
+            background: linear-gradient(145deg, #fde047, #f59e0b);
+            border: 2px solid #fff7ed;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6), 0 0 12px rgba(251, 191, 36, 0.65);
+            pointer-events: none;
+        }
+        .act-btn {
+            touch-action: none;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5), inset 0 2px 2px rgba(255, 255, 255, 0.28);
+            transition: transform 0.08s ease;
+        }
+        .act-btn:active { transform: scale(0.91); }
+        #toast {
+            position: fixed;
+            top: 50px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-10px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            z-index: 100;
+        }
+        #toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
+</head>
+<body class="safe-pad flex flex-col">
+
+    <!-- 顶部 42px 紧凑状态栏 -->
+    <header id="topbar" class="h-[42px] shrink-0 px-3 flex items-center justify-between gap-2 bg-[#0b061d]/95 border-b border-amber-500/35 z-30">
+        <div class="flex items-center gap-2 min-w-0">
+            <div class="w-6 h-6 rounded-lg bg-gradient-to-br from-amber-400 to-rose-600 flex items-center justify-center text-xs shadow shrink-0">👑</div>
+            <div class="min-w-0 leading-tight">
+                <div class="flex items-center gap-1.5">
+                    <span class="text-xs font-black text-amber-200 truncate">Gemini (3222区)</span>
+                    <span id="top-rank" class="text-[10px] font-black px-1.5 py-0.5 rounded-full bg-amber-900/80 border border-amber-400/50 text-amber-200 whitespace-nowrap">青铜 1000</span>
+                </div>
+            </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+            <div class="px-2 py-0.5 rounded-full bg-black/60 border border-sky-400/40 text-[11px] font-black text-sky-200 flex items-center gap-1">
+                <span>💎</span><span id="top-coins">3,000</span>
+            </div>
+            <button type="button" id="btn-fs" class="px-2 py-1 rounded-lg bg-sky-900/70 border border-sky-400/40 text-[10px] font-bold text-sky-100 active:scale-95">⛶ 全屏</button>
+            <button type="button" id="btn-mute" class="w-7 h-7 rounded-lg bg-amber-900/50 border border-amber-400/40 text-xs flex items-center justify-center active:scale-95">🔊</button>
+            <button type="button" id="btn-save-open" class="px-2 py-1 rounded-lg bg-indigo-900/80 border border-indigo-400/50 text-[10px] font-bold text-indigo-100 active:scale-95">💾 存档</button>
+        </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="relative flex-1 min-h-0 overflow-hidden aurora-bg">
+        <canvas id="lobby-bg-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+        <!-- View 1: 大厅主页 -->
+        <section id="view-lobby" class="view active p-3 relative z-10">
+            <div class="flex-1 min-h-0 flex flex-row gap-3 items-stretch">
+                <!-- 左侧 42% 实时看板娘 -->
+                <div class="w-[42%] min-w-0 panel rounded-2xl p-2.5 flex flex-col justify-between relative overflow-hidden">
+                    <div id="lobby-bubble" class="absolute top-2 left-2 right-2 px-2 py-1 rounded-xl bg-black/75 border border-amber-300/50 text-[10px] text-amber-100 font-bold text-center pointer-events-none z-10 transition-opacity duration-300 opacity-0">
+                        今天也一起冲上超影 2402 吧！
+                    </div>
+                    <div id="lobby-canvas-wrap" class="flex-1 min-h-0 relative flex items-center justify-center cursor-pointer">
+                        <canvas id="lobby-canvas" class="w-full h-full block"></canvas>
+                    </div>
+                    <div class="flex items-center justify-between gap-1.5 pt-2 border-t border-amber-500/25 shrink-0">
+                        <div class="min-w-0 leading-tight">
+                            <div id="lobby-name" class="text-xs font-black text-yellow-200 truncate">Gemini 娘</div>
+                            <div id="lobby-skin" class="text-[9px] text-amber-200/80 truncate">经典原皮</div>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button type="button" id="btn-open-kanban" class="px-2 py-1 rounded-lg bg-fuchsia-900/80 border border-fuchsia-400/50 text-[10px] font-black text-fuchsia-100 active:scale-95">🔄 换看板</button>
+                            <button type="button" id="btn-goto-skins-sm" class="px-2 py-1 rounded-lg bg-amber-700/80 border border-amber-300/60 text-[10px] font-black text-amber-50 active:scale-95">🎨 换装</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右侧 58% 标题 + 2x2 街机菜单 + 底部栏 -->
+                <div class="w-[58%] min-w-0 flex flex-col justify-between gap-2.5">
+                    <div class="panel rounded-2xl px-3 py-2 text-center shrink-0">
+                        <div class="text-lg sm:text-2xl font-black italic tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-yellow-200 via-amber-400 to-rose-400 arcade-shadow leading-tight">
+                            THE KING OF AI 97
+                        </div>
+                        <div class="text-[10px] sm:text-xs font-bold text-amber-200/85">🎄 圣诞星穹祭 · 祈愿UP × 24套变色皮肤 × 3张动态地图</div>
+                    </div>
+
+                    <div class="flex-1 min-h-0 grid grid-cols-2 gap-2.5">
+                        <button type="button" id="btn-menu-ranked" class="hub-btn rounded-2xl p-2.5 flex flex-col items-center justify-center gap-1 border-amber-400/80 bg-gradient-to-br from-amber-900/80 to-rose-950/85">
+                            <span class="text-2xl leading-none">🏆</span>
+                            <span class="text-sm font-black text-yellow-200">排位赛</span>
+                            <span class="text-[9px] text-amber-200/75">冲击超影2402</span>
+                        </button>
+                        <button type="button" id="btn-menu-versus" class="hub-btn rounded-2xl p-2.5 flex flex-col items-center justify-center gap-1 border-sky-400/75 bg-gradient-to-br from-sky-900/80 to-indigo-950/85">
+                            <span class="text-2xl leading-none">⚔️</span>
+                            <span class="text-sm font-black text-sky-200">自由对战</span>
+                            <span class="text-[9px] text-sky-200/75">人机 / 双人同屏</span>
+                        </button>
+                        <button type="button" id="btn-menu-skins" class="hub-btn rounded-2xl p-2.5 flex flex-col items-center justify-center gap-1 border-emerald-400/75 bg-gradient-to-br from-emerald-950/85 to-teal-950/85">
+                            <span class="text-2xl leading-none">🎨</span>
+                            <span class="text-sm font-black text-emerald-200">皮肤工坊</span>
+                            <span class="text-[9px] text-emerald-200/75">8位斗士 × 24套皮肤</span>
+                        </button>
+                        <button type="button" id="btn-menu-gacha" class="hub-btn rounded-2xl p-2.5 flex flex-col items-center justify-center gap-1 border-pink-400/80 bg-gradient-to-br from-fuchsia-900/80 to-amber-900/85">
+                            <span class="text-2xl leading-none">✨</span>
+                            <span class="text-sm font-black text-pink-200">祈愿UP池</span>
+                            <span class="text-[9px] text-amber-200/75">10/50抽保底限定</span>
+                        </button>
+                    </div>
+
+                    <div class="flex items-center gap-2.5 shrink-0">
+                        <button type="button" id="btn-menu-events" class="hub-btn flex-1 rounded-xl px-3 py-1.5 flex items-center justify-center gap-1.5 text-xs border-rose-400/75 bg-gradient-to-r from-rose-950/85 to-amber-950/85">
+                            <span>🎁</span>
+                            <span class="font-black text-rose-200">活动中心</span>
+                        </button>
+                        <button type="button" id="btn-menu-stats" class="hub-btn flex-1 rounded-xl px-3 py-1.5 flex items-center justify-center gap-1.5 text-xs">
+                            <span>📊</span>
+                            <span class="font-black text-amber-200">战绩统计</span>
+                            <span id="lobby-wr" class="text-[9px] text-emerald-300 font-bold">0胜</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- View 2: 选人与地图 -->
+        <section id="view-select" class="view subview-pad relative z-10">
+            <div class="flex items-center justify-between gap-2 shrink-0 flex-wrap">
+                <div class="flex items-center gap-2">
+                    <h2 id="sel-title" class="text-sm font-black text-yellow-200">⚔️ 选择出战角色</h2>
+                    <div id="sel-mode-toggle" class="flex bg-black/60 rounded-full p-0.5 border border-amber-500/40">
+                        <button type="button" id="btn-vs-ai" class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-amber-500 text-black">🤖 人机对战</button>
+                        <button type="button" id="btn-vs-2p" class="px-2.5 py-0.5 rounded-full text-[10px] font-black text-amber-200">👥 双人对战</button>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <div class="flex items-center gap-1 bg-black/60 rounded-full px-1.5 py-0.5 border border-sky-400/40">
+                        <button type="button" data-stage="neon" class="stage-btn px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-500 text-white">赛博霓虹</button>
+                        <button type="button" data-stage="sky" class="stage-btn px-2 py-0.5 rounded-full text-[10px] font-bold text-sky-200">云端星穹</button>
+                        <button type="button" data-stage="maple" class="stage-btn px-2 py-0.5 rounded-full text-[10px] font-bold text-amber-200">红枫道场</button>
+                    </div>
+                    <button type="button" id="btn-sel-back" class="px-3 py-1 rounded-full bg-black/60 border border-amber-400/50 text-[10px] font-bold text-amber-200 active:scale-95">← 返回大厅</button>
+                </div>
+            </div>
+
+            <div id="select-grid" class="flex-1 min-h-0 grid grid-cols-4 gap-2.5 overflow-y-auto no-scroll pb-1"></div>
+
+            <div class="panel rounded-xl p-2 flex items-center justify-between gap-2.5 shrink-0">
+                <button type="button" id="slot-p1" class="flex-1 min-w-0 flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-sky-950/60 border border-sky-400/60 text-left">
+                    <span class="text-lg font-black text-sky-300">1P</span>
+                    <div class="min-w-0 leading-tight">
+                        <div id="sel-p1-name" class="text-xs font-black text-sky-200 truncate">Gemini 娘</div>
+                        <div id="sel-p1-skill" class="text-[9px] text-sky-100/75 truncate">双子星波 / 星穹双子爆</div>
+                    </div>
+                </button>
+                <button type="button" id="btn-start-battle" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 via-rose-500 to-fuchsia-600 border-2 border-yellow-200 text-white text-xs sm:text-sm font-black shadow-lg active:scale-95 shrink-0">
+                    START!
+                </button>
+                <button type="button" id="slot-p2" class="flex-1 min-w-0 flex items-center justify-end gap-2 px-2.5 py-1.5 rounded-lg bg-rose-950/60 border border-rose-400/60 text-right">
+                    <div class="min-w-0 leading-tight">
+                        <div id="sel-p2-name" class="text-xs font-black text-rose-200 truncate">青花娘</div>
+                        <div id="sel-p2-skill" class="text-[9px] text-rose-100/75 truncate">青花落瓣 / 釉色千重</div>
+                    </div>
+                    <span class="text-lg font-black text-rose-300">2P</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- View 3: 皮肤工坊 -->
+        <section id="view-skins" class="view subview-pad relative z-10">
+            <div class="flex items-center justify-between shrink-0 gap-2">
+                <h2 class="text-sm font-black text-yellow-200 truncate">🎨 皮肤工坊（8位斗士 × 3套皮肤 = 24套 · 实时预览）</h2>
+                <button type="button" id="btn-skins-back" class="px-3 py-1 rounded-full bg-black/60 border border-amber-400/50 text-[11px] font-bold text-amber-200 active:scale-95 shrink-0">← 返回大厅</button>
+            </div>
+            <div id="skin-tabs" class="flex gap-2 overflow-x-auto no-scroll shrink-0 pb-0.5"></div>
+            <div id="skin-grid" class="flex-1 min-h-0 grid grid-cols-3 gap-2.5 overflow-y-auto no-scroll pb-2"></div>
+        </section>
+
+        <!-- View 4: 活动中心（宽敞横屏内边距与卡片间距） -->
+        <section id="view-events" class="view subview-pad relative z-10">
+            <div class="flex items-center justify-between shrink-0 gap-2">
+                <h2 class="text-sm font-black text-yellow-200">🎁 圣诞星穹祭 · 活动中心</h2>
+                <button type="button" id="btn-events-back" class="px-3 py-1 rounded-full bg-black/60 border border-amber-400/50 text-[11px] font-bold text-amber-200 active:scale-95 shrink-0">← 返回大厅</button>
+            </div>
+            <div class="flex-1 min-h-0 overflow-y-auto no-scroll flex flex-col gap-3 pb-4">
+                <div class="panel rounded-xl p-3.5 flex items-center justify-between gap-3 bg-gradient-to-r from-rose-950/75 to-emerald-950/75 shrink-0">
+                    <div class="space-y-0.5 min-w-0">
+                        <div class="text-xs font-black text-yellow-200">🎄 圣诞雪夜格斗祭限定礼</div>
+                        <div class="text-[10px] text-amber-100/80">免费领取「圣诞雪夜 · Gemini娘」皮肤 + 1500 星穹币</div>
+                    </div>
+                    <button type="button" id="btn-claim-xmas" class="px-4 py-1.5 rounded-lg text-xs font-black bg-emerald-600 text-white active:scale-95 shrink-0">领取</button>
+                </div>
+                <div class="panel rounded-xl p-3.5 flex flex-col gap-2.5 shrink-0">
+                    <div class="text-xs font-black text-amber-200">📅 七日签到礼</div>
+                    <div id="checkin-grid" class="grid grid-cols-7 gap-2"></div>
+                </div>
+                <div class="panel rounded-xl p-3.5 flex flex-col gap-2.5 shrink-0">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-black text-amber-200">🎯 每日 / 挑战任务</span>
+                        <span class="text-[10px] text-emerald-300 font-bold">进度自动保存</span>
+                    </div>
+                    <div id="quest-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+                </div>
+                <div class="panel rounded-xl p-3.5 flex flex-col gap-2.5 shrink-0">
+                    <div class="text-xs font-black text-amber-200">🔑 兑换码（GEMINI666 / 3222 / NEON2026 / CHRISTMAS）</div>
+                    <div class="flex gap-2.5">
+                        <input id="redeem-input" type="text" placeholder="输入兑换码..." class="flex-1 bg-black/60 border border-amber-500/40 rounded-lg px-3 py-1.5 text-xs text-amber-100 focus:outline-none focus:border-amber-300">
+                        <button type="button" id="btn-redeem" class="px-4 py-1.5 rounded-lg bg-amber-600 text-white text-xs font-black active:scale-95 shrink-0">兑换</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- View 5: 限定UP祈愿池 -->
+        <section id="view-gacha" class="view subview-pad relative z-10">
+            <div class="flex items-center justify-between shrink-0 gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                    <h2 class="text-sm font-black text-yellow-200 truncate">✨ 圣诞星穹 · 限定UP祈愿池</h2>
+                    <span id="gacha-pity-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-fuchsia-900/80 border border-fuchsia-400/60 text-fuchsia-100 whitespace-nowrap">UP保底 0/50</span>
+                </div>
+                <button type="button" id="btn-gacha-back" class="px-3 py-1 rounded-full bg-black/60 border border-amber-400/50 text-[11px] font-bold text-amber-200 active:scale-95 shrink-0">← 返回大厅</button>
+            </div>
+            <div id="gacha-tabs" class="flex gap-2 overflow-x-auto no-scroll shrink-0 pb-0.5"></div>
+            <div class="panel rounded-2xl p-3.5 flex-1 min-h-0 flex flex-col justify-between gap-2.5 relative overflow-y-auto no-scroll">
+                <div class="flex items-start justify-between gap-3 z-10">
+                    <div class="space-y-1 min-w-0">
+                        <div id="gb-rarity" class="inline-block px-2 py-0.5 rounded-full text-[10px] font-black bg-gradient-to-r from-amber-500 to-rose-500 text-white">★ 限定UP ★</div>
+                        <h3 id="gb-title" class="text-lg sm:text-2xl font-black text-yellow-200 arcade-shadow truncate">圣诞雪夜 · Gemini 娘</h3>
+                        <p id="gb-desc" class="text-[11px] text-amber-100/85">10抽必出史诗/限定皮肤 · 50抽必出当期UP · 重复皮肤自动转化星穹币</p>
+                    </div>
+                    <div id="gb-orb" class="w-16 h-16 sm:w-20 sm:h-20 rounded-full border-4 border-yellow-200 shadow-2xl shrink-0 flex items-center justify-center text-3xl">🎄</div>
+                </div>
+                <div class="space-y-1.5 z-10">
+                    <div class="flex justify-between text-[10px] font-bold text-amber-200/90">
+                        <span id="gacha-pity-10">稀有保底: 0 / 10</span>
+                        <span id="gacha-pity-50">当期UP保底: 0 / 50</span>
+                    </div>
+                    <div class="w-full h-2.5 rounded-full bg-black/60 border border-amber-400/40 overflow-hidden">
+                        <div id="gacha-pity-bar" class="h-full bg-gradient-to-r from-sky-400 via-fuchsia-400 to-amber-300 transition-all duration-300" style="width:0%"></div>
+                    </div>
+                </div>
+                <div class="flex items-center justify-center gap-3 z-10 pt-1">
+                    <button type="button" id="btn-pull-1" class="flex-1 max-w-[190px] py-2.5 rounded-xl bg-gradient-to-r from-sky-600 to-indigo-600 border-2 border-sky-200 text-white font-black text-xs sm:text-sm active:scale-95 shadow-lg">
+                        单抽祈愿 · 300💎
+                    </button>
+                    <button type="button" id="btn-pull-10" class="flex-1 max-w-[210px] py-2.5 rounded-xl bg-gradient-to-r from-amber-500 via-rose-500 to-fuchsia-600 border-2 border-yellow-200 text-white font-black text-xs sm:text-sm active:scale-95 shadow-lg">
+                        十连祈愿 · 2700💎
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- View 6: 全屏战斗画面（纯色直接扣血条，无渐变无延迟残影） -->
+        <section id="view-battle" class="view relative bg-black z-20">
+            <canvas id="battle-canvas" class="w-full h-full block"></canvas>
+
+            <div class="absolute top-0 left-0 right-0 px-3 pt-2 flex items-start justify-between gap-2 pointer-events-none z-10">
+                <div class="flex-1 max-w-[42%] space-y-1">
+                    <div class="flex items-center justify-between text-[11px] font-black text-sky-200">
+                        <span id="hud-p1-name">Gemini 娘</span>
+                        <span id="hud-p1-wins" class="text-yellow-300">○○</span>
+                    </div>
+                    <div class="h-3.5 rounded-sm bg-black/80 border-2 border-sky-300/80 overflow-hidden relative">
+                        <div id="hud-p1-hp" class="hp-fill absolute inset-y-0 right-0" style="width:100%; background:#22c55e;"></div>
+                    </div>
+                    <div class="flex items-center gap-1">
+                        <div class="flex-1 h-1.5 rounded-full bg-black/70 border border-amber-400/40 overflow-hidden"><div id="hud-p1-e0" class="h-full bg-amber-400" style="width:0%"></div></div>
+                        <div class="flex-1 h-1.5 rounded-full bg-black/70 border border-amber-400/40 overflow-hidden"><div id="hud-p1-e1" class="h-full bg-amber-400" style="width:0%"></div></div>
+                        <div class="flex-1 h-1.5 rounded-full bg-black/70 border border-amber-400/40 overflow-hidden"><div id="hud-p1-e2" class="h-full bg-fuchsia-400" style="width:0%"></div></div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col items-center shrink-0 pointer-events-auto">
+                    <div id="hud-timer" class="text-2xl sm:text-3xl font-black text-yellow-200 arcade-shadow leading-none">99</div>
+                    <button type="button" id="btn-pause" class="mt-0.5 px-2 py-0.5 rounded bg-black/65 border border-amber-400/50 text-[9px] font-bold text-amber-200">暂停</button>
+                </div>
+
+                <div class="flex-1 max-w-[42%] space-y-1">
+                    <div class="flex items-center justify-between text-[11px] font-black text-rose-200">
+                        <span id="hud-p2-wins" class="text-yellow-300">○○</span>
+                        <span id="hud-p2-name">青花娘</span>
+                    </div>
+                    <div class="h-3.5 rounded-sm bg-black/80 border-2 border-rose-300/80 overflow-hidden relative">
+                        <div id="hud-p2-hp" class="hp-fill absolute inset-y-0 left-0" style="width:100%; background:#22c55e;"></div>
+                    </div>
+                    <div class="flex items-center gap-1">
+                        <div class="flex-1 h-1.5 rounded-full bg-black/70 border border-amber-400/40 overflow-hidden"><div id="hud-p2-e0" class="h-full bg-amber-400" style="width:0%"></div></div>
+                        <div class="flex-1 h-1.5 rounded-full bg-black/70 border border-amber-400/40 overflow-hidden"><div id="hud-p2-e1" class="h-full bg-amber-400" style="width:0%"></div></div>
+                        <div class="flex-1 h-1.5 rounded-full bg-black/70 border border-amber-400/40 overflow-hidden"><div id="hud-p2-e2" class="h-full bg-fuchsia-400" style="width:0%"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="absolute bottom-2 left-3 right-3 flex items-end justify-between pointer-events-none z-10">
+                <div id="joystick" class="joy-base pointer-events-auto">
+                    <div id="joy-knob" class="joy-knob"></div>
+                </div>
+                <div class="grid grid-cols-2 gap-2 pointer-events-auto">
+                    <button type="button" data-act="u" class="act-btn w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-sky-500 to-indigo-700 border-2 border-sky-200 text-white font-black text-xs sm:text-sm">技</button>
+                    <button type="button" data-act="i" class="act-btn w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-fuchsia-500 to-amber-500 border-2 border-yellow-200 text-white font-black text-xs sm:text-sm">大</button>
+                    <button type="button" data-act="j" class="act-btn w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-emerald-500 to-teal-700 border-2 border-emerald-200 text-white font-black text-xs sm:text-sm">拳</button>
+                    <button type="button" data-act="k" class="act-btn w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-rose-500 to-orange-600 border-2 border-rose-200 text-white font-black text-xs sm:text-sm">脚</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="toast" class="px-4 py-1.5 rounded-full bg-amber-950/95 border border-amber-300 text-xs font-black text-yellow-200 shadow-2xl">提示</div>
+
+    <!-- 弹窗: 战绩统计 -->
+    <div id="modal-stats" class="modal-pop hidden fixed inset-0 z-40 items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="panel rounded-2xl w-full max-w-xl p-4 space-y-3 border-2 border-amber-400/70">
+            <div class="flex items-center justify-between border-b border-amber-500/30 pb-1.5">
+                <h3 class="text-sm font-black text-yellow-200">📊 战绩统计与段位详情</h3>
+                <button type="button" data-close="modal-stats" class="text-amber-200 font-black px-2 text-lg leading-none">×</button>
+            </div>
+            <div id="stats-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+        </div>
+    </div>
+
+    <!-- 弹窗: 换看板娘 -->
+    <div id="modal-kanban" class="modal-pop hidden fixed inset-0 z-40 items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="panel rounded-2xl w-full max-w-lg p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between border-b border-amber-500/30 pb-1.5">
+                <h3 class="text-sm font-black text-yellow-200">🔄 选择大厅看板娘</h3>
+                <button type="button" data-close="modal-kanban" class="text-amber-200 font-black px-2 text-lg leading-none">×</button>
+            </div>
+            <div id="kanban-grid" class="grid grid-cols-4 gap-2"></div>
+        </div>
+    </div>
+
+    <!-- 弹窗: 暂停/结算 -->
+    <div id="modal-overlay" class="modal-pop hidden fixed inset-0 z-40 items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="panel rounded-2xl w-full max-w-sm p-4 text-center space-y-3 border-2 border-amber-300">
+            <h3 id="ov-title" class="text-xl font-black text-yellow-200 arcade-shadow">游戏暂停</h3>
+            <p id="ov-sub" class="text-xs text-amber-100/85">准备好了吗？</p>
+            <div class="flex flex-col gap-2">
+                <button type="button" id="btn-ov-resume" class="py-2 rounded-xl bg-emerald-600 border border-emerald-300 text-white font-black text-xs active:scale-95">继续战斗</button>
+                <button type="button" id="btn-ov-rematch" class="py-2 rounded-xl bg-sky-600 border border-sky-300 text-white font-black text-xs active:scale-95">再来一局</button>
+                <button type="button" id="btn-ov-lobby" class="py-2 rounded-xl bg-rose-900/90 border border-rose-400 text-rose-100 font-black text-xs active:scale-95">返回大厅</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 弹窗: 存档导入/导出 -->
+    <div id="modal-save" class="modal-pop hidden fixed inset-0 z-40 items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="panel rounded-2xl w-full max-w-md p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between border-b border-amber-500/30 pb-1.5">
+                <h3 class="text-sm font-black text-yellow-200">💾 存档管理（支持旧版皮肤自动迁移）</h3>
+                <button type="button" data-close="modal-save" class="text-amber-200 font-black px-2 text-lg leading-none">×</button>
+            </div>
+            <textarea id="save-code-box" rows="4" placeholder="在此粘贴 Base64 存档码，或点击下方导出生成..." class="w-full bg-black/70 border border-amber-500/40 rounded-lg p-2 text-[11px] font-mono text-amber-100 focus:outline-none"></textarea>
+            <div class="flex gap-2">
+                <button type="button" id="btn-save-export" class="flex-1 py-1.5 rounded-lg bg-sky-700 text-white text-xs font-black active:scale-95">导出并复制</button>
+                <button type="button" id="btn-save-import" class="flex-1 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-black active:scale-95">导入存档</button>
+                <button type="button" id="btn-save-reset-ask" class="px-3 py-1.5 rounded-lg bg-rose-800 text-white text-xs font-black active:scale-95">重置</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 弹窗: 祈愿结算 -->
+    <div id="modal-gacha-res" class="modal-pop hidden fixed inset-0 z-50 items-center justify-center p-4 bg-black/90 backdrop-blur-md">
+        <div class="panel rounded-2xl w-full max-w-2xl p-4 space-y-3 border-2 border-yellow-300 relative overflow-hidden">
+            <div id="gacha-flash" class="pointer-events-none absolute inset-0 flex items-center justify-center opacity-0">
+                <div class="w-40 h-40 rounded-full bg-gradient-to-r from-yellow-200 via-amber-400 to-pink-500 blur-xl"></div>
+            </div>
+            <div class="flex items-center justify-between border-b border-amber-500/30 pb-1.5 relative z-10">
+                <h3 id="gacha-res-title" class="text-sm sm:text-base font-black text-yellow-200">✨ 祈愿结果</h3>
+                <button type="button" data-close="modal-gacha-res" class="text-amber-200 font-black px-2 text-lg leading-none">×</button>
+            </div>
+            <div id="gacha-res-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-2 max-h-[55vh] overflow-y-auto no-scroll relative z-10"></div>
+            <div class="flex justify-center pt-1 relative z-10">
+                <button type="button" data-close="modal-gacha-res" class="px-6 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-rose-600 border border-yellow-200 text-white text-xs font-black active:scale-95">收下星光</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 弹窗: 重置二次确认 -->
+    <div id="modal-reset" class="modal-pop hidden fixed inset-0 z-50 items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
+        <div class="panel rounded-2xl w-full max-w-xs p-4 text-center space-y-3 border-2 border-rose-400">
+            <h3 class="text-base font-black text-rose-300">确认清空存档？</h3>
+            <p class="text-xs text-amber-100/80">所有星穹币、排位分和皮肤都会重置，建议先导出备份。</p>
+            <div class="flex gap-2">
+                <button type="button" data-close="modal-reset" class="flex-1 py-1.5 rounded-lg bg-slate-700 text-white text-xs font-black">取消</button>
+                <button type="button" id="btn-reset-confirm" class="flex-1 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-black">确认清空</button>
+            </div>
+        </div>
+    </div>
+
+<script>
+(() => {
+    'use strict';
+
+    /* ==================== 核心数据 ==================== */
+    const FIGHTERS = [
+        {
+            id: 'gemini', name: 'Gemini 娘', emoji: '🐱', tag: '星穹连携',
+            skillName: '双子星波', superName: '星穹双子爆',
+            lines: ['喵～今天也一起冲上超影2402吧！', '双子星环已充能完毕，随时出击！', '圣诞雪夜的皮肤超级好看哦～'],
+            skins: [
+                { id: 'gemini_def', name: '经典原皮', cost: 0, hair: '#6366f1', hair2: '#e879f9', outfit: '#1e1b4b', accent: '#fde047', weapon: '#38bdf8', skin: '#fde6d2' },
+                { id: 'gemini_neon', name: '赛博霓虹', cost: 1500, hair: '#ec4899', hair2: '#22d3ee', outfit: '#0f172a', accent: '#facc15', weapon: '#f472b6', skin: '#fde6d2' },
+                { id: 'gemini_xmas', name: '圣诞雪夜', cost: 0, eventOnly: true, hair: '#dc2626', hair2: '#fef08a', outfit: '#14532d', accent: '#facc15', weapon: '#f8fafc', skin: '#fde6d2' }
+            ]
+        },
+        {
+            id: 'dragon', name: '白龙娘', emoji: '🐉', tag: '龙脉结界',
+            skillName: '翡翠结界', superName: '真龙吐息',
+            lines: ['翡翠结界可以吞噬一切飞行道具。', '凡人，准备好承受真龙吐息了吗？', '静心凝神，方能立于不败之地。'],
+            skins: [
+                { id: 'dragon_def', name: '经典原皮', cost: 0, hair: '#f8fafc', hair2: '#cbd5e1', outfit: '#f1f5f9', accent: '#a855f7', weapon: '#34d399', skin: '#fee8d6' },
+                { id: 'dragon_neon', name: '暗黑白龙', cost: 1500, hair: '#334155', hair2: '#a855f7', outfit: '#0f172a', accent: '#38bdf8', weapon: '#818cf8', skin: '#f5d0fe' },
+                { id: 'dragon_xmas', name: '霜雪圣龙', cost: 1800, hair: '#e0f2fe', hair2: '#7dd3fc', outfit: '#0284c7', accent: '#fde047', weapon: '#ffffff', skin: '#fee8d6' }
+            ]
+        },
+        {
+            id: 'deepseek', name: 'DeepSeek 娘', emoji: '🐳', tag: '深海鲸涌',
+            skillName: '鲸落潮汐', superName: '深海喷泉',
+            lines: ['呜噜～深海的潮汐永不停歇！', '主人今天想看鲸鱼水柱吗？', '推理计算完成，这一局必胜！'],
+            skins: [
+                { id: 'deepseek_def', name: '经典原皮', cost: 0, hair: '#2563eb', hair2: '#60a5fa', outfit: '#1e293b', accent: '#f8fafc', weapon: '#38bdf8', skin: '#fde6d2' },
+                { id: 'deepseek_neon', name: '幻海霓虹', cost: 1500, hair: '#7c3aed', hair2: '#06b6d4', outfit: '#1e1b4b', accent: '#f472b6', weapon: '#22d3ee', skin: '#fde6d2' },
+                { id: 'deepseek_xmas', name: '冬夜鲸歌', cost: 1800, hair: '#0284c7', hair2: '#bae6fd', outfit: '#991b1b', accent: '#fef08a', weapon: '#f8fafc', skin: '#fde6d2' }
+            ]
+        },
+        {
+            id: 'grok', name: 'Grok 娘', emoji: '⚡', tag: '叛逆瞬斩',
+            skillName: 'X-闪现斩', superName: '绯红雷暴',
+            lines: ['哈哈，别眨眼，我可要闪现突刺啦！', '叛逆才是第一生产力！', '这把黑金战斧，帅吧？'],
+            skins: [
+                { id: 'grok_def', name: '经典原皮', cost: 0, hair: '#fde047', hair2: '#f59e0b', outfit: '#18181b', accent: '#dc2626', weapon: '#fbbf24', skin: '#fce7f3' },
+                { id: 'grok_neon', name: '赛博霓虹', cost: 1500, hair: '#f472b6', hair2: '#22d3ee', outfit: '#09090b', accent: '#06b6d4', weapon: '#fde047', skin: '#fce7f3' },
+                { id: 'grok_gold', name: '黑金至尊', cost: 1800, hair: '#fbbf24', hair2: '#d97706', outfit: '#1c1917', accent: '#fef08a', weapon: '#f59e0b', skin: '#fde6d2' }
+            ]
+        },
+        {
+            id: 'claude', name: 'Claude 娘', emoji: '📚', tag: '琥珀典籍',
+            skillName: '符文扇舞', superName: '黄金法则',
+            lines: ['优雅的对局，从翻开典籍开始。', '需要我为你读一段黄金法则吗？', '琥珀色的下午茶与胜利更配哦。'],
+            skins: [
+                { id: 'claude_def', name: '经典原皮', cost: 0, hair: '#ea580c', hair2: '#fb923c', outfit: '#fff7ed', accent: '#c2410c', weapon: '#78350f', skin: '#fde6d2' },
+                { id: 'claude_roy', name: '皇家典藏', cost: 1500, hair: '#9333ea', hair2: '#facc15', outfit: '#3b0764', accent: '#fde047', weapon: '#581c87', skin: '#fde6d2' },
+                { id: 'claude_eme', name: '翡翠诗篇', cost: 1800, hair: '#059669', hair2: '#6ee7b7', outfit: '#ecfdf5', accent: '#fbbf24', weapon: '#065f46', skin: '#fde6d2' }
+            ]
+        },
+        {
+            id: 'kimi', name: 'Kimi 娘', emoji: '🌙', tag: '长夜弯月',
+            skillName: '月影回旋', superName: '满月坠落',
+            lines: ['新月去而复返，就像长记忆一样。', '夜色很美，适合来一场对决。', '听，长笛吹响的是胜利的旋律。'],
+            skins: [
+                { id: 'kimi_def', name: '经典原皮', cost: 0, hair: '#e2e8f0', hair2: '#93c5fd', outfit: '#1e293b', accent: '#fde047', weapon: '#cbd5e1', skin: '#f1f5f9' },
+                { id: 'kimi_neon', name: '星月极光', cost: 1500, hair: '#a5b4fc', hair2: '#38bdf8', outfit: '#312e81', accent: '#f472b6', weapon: '#38bdf8', skin: '#f1f5f9' },
+                { id: 'kimi_xmas', name: '银霜颂歌', cost: 1800, hair: '#f8fafc', hair2: '#bae6fd', outfit: '#1e3a8a', accent: '#fef08a', weapon: '#e2e8f0', skin: '#f1f5f9' }
+            ]
+        },
+        {
+            id: 'zai', name: 'Z.AI 娘', emoji: '🦊', tag: '赛博矩阵',
+            skillName: '机甲脉冲', superName: '超载矩阵',
+            lines: ['浮游炮校准完毕，目标锁定！', '呼呼～刚摘下眼罩就来找我玩啦？', '超载矩阵，启动！'],
+            skins: [
+                { id: 'zai_def', name: '经典原皮', cost: 0, hair: '#0f172a', hair2: '#334155', outfit: '#f8fafc', accent: '#38bdf8', weapon: '#09090b', skin: '#fde6d2' },
+                { id: 'zai_wht', name: '纯白零式', cost: 1500, hair: '#f8fafc', hair2: '#94a3b8', outfit: '#e2e8f0', accent: '#0ea5e9', weapon: '#38bdf8', skin: '#fde6d2' },
+                { id: 'zai_red', name: '绯红超载', cost: 1800, hair: '#7f1d1d', hair2: '#ef4444', outfit: '#18181b', accent: '#fde047', weapon: '#dc2626', skin: '#fde6d2' }
+            ]
+        },
+        {
+            id: 'qinghua', name: '青花娘', emoji: '🪭', tag: '瓷韵连绵',
+            skillName: '青花落瓣', superName: '釉色千重',
+            lines: ['素胚勾勒出青花，招式亦如行云流水。', '折扇轻摇，满堂莲瓣飞舞。', '公子可愿与我过上两招？'],
+            skins: [
+                { id: 'qinghua_def', name: '经典原皮', cost: 0, hair: '#818cf8', hair2: '#60a5fa', outfit: '#f8fafc', accent: '#1d4ed8', weapon: '#3b82f6', skin: '#fef2f2' },
+                { id: 'qinghua_neon', name: '赛博瓷韵', cost: 1500, hair: '#22d3ee', hair2: '#f472b6', outfit: '#164e63', accent: '#fde047', weapon: '#22d3ee', skin: '#fef2f2' },
+                { id: 'qinghua_xmas', name: '朱砂贺岁', cost: 1800, hair: '#fb7185', hair2: '#fef08a', outfit: '#b91c1c', accent: '#fde047', weapon: '#f43f5e', skin: '#fef2f2' }
+            ]
+        }
+    ];
+
+    const RANKS = [
+        { name: '青铜', min: 0 }, { name: '白银', min: 1200 }, { name: '黄金', min: 1500 },
+        { name: '暗部', min: 1800 }, { name: '影级', min: 2100 }, { name: '超影2402', min: 2402 },
+        { name: '传说之巅', min: 2800 }
+    ];
+    const CHECKIN_REWARDS = [300, 400, 500, 600, 800, 1000, 1500];
+    const REDEEM_CODES = {
+        'GEMINI666': { coins: 3000, msg: '+3000 星穹币' },
+        '3222':      { coins: 3222, msg: '+3222 星穹币' },
+        'NEON2026':  { coins: 5000, skin: 'gemini_neon', msg: '+5000 星穹币 & 赛博霓虹皮肤' },
+        'CHRISTMAS': { coins: 2500, skin: 'gemini_xmas', msg: '+2500 星穹币 & 圣诞雪夜皮肤' }
+    };
+    const GACHA_BANNERS = [
+        { id: 'up_gem_xmas', fid: 'gemini', sid: 'gemini_xmas', title: '圣诞雪夜 · Gemini 娘', rarity: '限定UP', emoji: '🎄', col: '#dc2626', col2: '#fde047', desc: '限定圣诞礼装概率大幅提升，双子星环闪烁冬夜雪光！' },
+        { id: 'up_grok_neon', fid: 'grok', sid: 'grok_neon', title: '赛博霓虹 · Grok 娘', rarity: '限定UP', emoji: '⚡', col: '#ec4899', col2: '#22d3ee', desc: '叛逆霓虹电弧皮肤UP，巨型X战斧自带高饱和流光！' },
+        { id: 'up_drg_neon', fid: 'dragon', sid: 'dragon_neon', title: '暗黑白龙 · 白龙娘', rarity: '限定UP', emoji: '🐉', col: '#0ea5e9', col2: '#a855f7', desc: '赛博极光龙角形态UP，龙翼与鳞片龙尾华丽变色！' }
+    ];
+    const QUEST_DEFS = [
+        { id: 'q_match1', title: '完成 1 场对战',        goal: 1,  reward: 400,  stat: 'matches' },
+        { id: 'q_win3',   title: '累计获得 3 场胜利',    goal: 3,  reward: 800,  stat: 'wins' },
+        { id: 'q_sup3',   title: '释放 3 次 EX 超必杀',  goal: 3,  reward: 600,  stat: 'supers' },
+        { id: 'q_sup10',  title: '释放 10 次 EX 超必杀', goal: 10, reward: 1200, stat: 'supers' },
+        { id: 'q_pull1',  title: '参与 1 次祈愿',        goal: 1,  reward: 500,  stat: 'pulls' },
+        { id: 'q_pull10', title: '累计祈愿 10 次',       goal: 10, reward: 1500, stat: 'pulls' }
+    ];
+    const LEGACY_SKIN_MAP = {
+        gem_def: 'gemini_def', gem_xms: 'gemini_xmas', gem_cyb: 'gemini_neon',
+        drg_def: 'dragon_def', drg_drk: 'dragon_neon',
+        ds_def: 'deepseek_def',
+        gk_def: 'grok_def', gk_gld: 'grok_gold', gk_neo: 'grok_neon',
+        cl_def: 'claude_def', cl_roy: 'claude_roy', cl_eme: 'claude_eme',
+        km_def: 'kimi_def',
+        z_def: 'zai_def', z_wht: 'zai_wht', z_red: 'zai_red',
+        qh_def: 'qinghua_def'
+    };
+
+    const SAVE_KEY = 'kof_ai_97_save_xmas';
+    function defaultSave() {
+        const owned = {}, eq = {};
+        FIGHTERS.forEach(f => { owned[f.skins[0].id] = true; eq[f.id] = f.skins[0].id; });
+        return {
+            coins: 3000, rankPoints: 1000, matches: 0, wins: 0, losses: 0,
+            streak: 0, bestStreak: 0, supers: 0, pulls: 0, pity10: 0, pity50: 0,
+            p1Id: 'gemini', p2Id: 'qinghua', kanbanId: 'gemini',
+            owned, eq, checkedDays: [], claimedXmas: false, claimedQuests: [], redeemed: [], muted: false
+        };
+    }
+
+    function migrateSave(raw) {
+        const s = Object.assign(defaultSave(), raw || {});
+        s.owned = Object.assign({}, defaultSave().owned, raw?.owned || {});
+        s.eq = Object.assign({}, defaultSave().eq, raw?.eq || {});
+        if (raw?.showcaseId) s.kanbanId = raw.showcaseId;
+        if (typeof raw?.supersUsed === 'number' && !raw?.supers) s.supers = raw.supersUsed;
+        if (Array.isArray(raw?.redeemedCodes) && !raw?.redeemed) s.redeemed = raw.redeemedCodes.slice();
+        if (!Array.isArray(s.checkedDays)) s.checkedDays = [];
+        if (!Array.isArray(s.claimedQuests)) s.claimedQuests = [];
+        if (!Array.isArray(s.redeemed)) s.redeemed = [];
+        if (raw?.ownedSkins && typeof raw.ownedSkins === 'object') {
+            Object.keys(raw.ownedSkins).forEach(k => {
+                if (raw.ownedSkins[k]) s.owned[LEGACY_SKIN_MAP[k] || k] = true;
+            });
+        }
+        if (raw?.equippedSkins && typeof raw.equippedSkins === 'object') {
+            Object.keys(raw.equippedSkins).forEach(fid => {
+                const oldSid = raw.equippedSkins[fid];
+                const newSid = LEGACY_SKIN_MAP[oldSid] || oldSid;
+                if (newSid) { s.eq[fid] = newSid; s.owned[newSid] = true; }
+            });
+        }
+        return s;
+    }
+
+    let save = defaultSave();
+    function loadSave() {
+        try {
+            const raw = localStorage.getItem(SAVE_KEY);
+            if (raw) save = migrateSave(JSON.parse(raw));
+        } catch (e) { save = defaultSave(); }
+    }
+    function persist() {
+        try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {}
+    }
+
+    function getFDef(id) { return FIGHTERS.find(f => f.id === id) || FIGHTERS[0]; }
+    function getSkin(fid) {
+        const f = getFDef(fid);
+        return f.skins.find(s => s.id === save.eq[f.id]) || f.skins[0];
+    }
+    function getRankName(pts) {
+        let r = RANKS[0].name;
+        for (const item of RANKS) if (pts >= item.min) r = item.name;
+        return r;
+    }
+
+    /* ==================== 通用 UI 辅助 ==================== */
+    let view = 'lobby', mode = 'versus', vs2P = false, stage = 'neon';
+    let selectSlot = 'p1', skinTab = 'gemini', gachaTab = GACHA_BANNERS[0].id;
+    let battleState = 'idle', paused = false, toastTimer = null, bubbleTimer = null;
+
+    function on(id, ev, fn) {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener(ev, e => { try { fn(e); } catch (err) { console.error(id, err); } });
+    }
+    function setText(id, txt) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = txt;
+    }
+    function toast(msg) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+    function showBubble() {
+        const el = document.getElementById('lobby-bubble');
+        if (!el) return;
+        const f = getFDef(save.kanbanId);
+        const line = f.lines[Math.floor(Math.random() * f.lines.length)];
+        el.textContent = line;
+        el.style.opacity = '1';
+        clearTimeout(bubbleTimer);
+        bubbleTimer = setTimeout(() => { el.style.opacity = '0'; }, 3000);
+    }
+    function openModal(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove('hidden');
+        el.classList.add('flex');
+    }
+    function closeModal(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+    }
+
+    function showView(v) {
+        view = v;
+        document.querySelectorAll('.view').forEach(el => el.classList.remove('active'));
+        document.getElementById('view-' + v)?.classList.add('active');
+        if (v === 'lobby') { renderLobby(); resizeBg(); resizeLobby(); }
+        if (v === 'select') { selectSlot = 'p1'; renderSelect(); }
+        if (v === 'skins') renderSkins();
+        if (v === 'events') renderEvents();
+        if (v === 'gacha') renderGacha();
+        if (v === 'battle') { paused = false; clearAllInput(); resizeBattle(); }
+    }
+
+    function syncTop() {
+        setText('top-rank', `${getRankName(save.rankPoints)} ${save.rankPoints}`);
+        setText('top-coins', Number(save.coins || 0).toLocaleString());
+        setText('lobby-wr', `${save.wins || 0}胜`);
+        const m = document.getElementById('btn-mute');
+        if (m) m.textContent = save.muted ? '🔇' : '🔊';
+    }
+
+    function renderLobby() {
+        const f = getFDef(save.kanbanId), sk = getSkin(f.id);
+        setText('lobby-name', f.name);
+        setText('lobby-skin', `${f.tag} · ${sk.name}`);
+        syncTop();
+    }
+
+    function renderKanbanModal() {
+        const g = document.getElementById('kanban-grid');
+        if (!g) return;
+        g.innerHTML = FIGHTERS.map(f => {
+            const active = save.kanbanId === f.id;
+            return `<button type="button" data-kb="${f.id}" class="p-2 rounded-xl border-2 text-center transition ${active ? 'border-fuchsia-400 bg-fuchsia-950/60' : 'border-amber-500/30 bg-black/50'}">
+                <div class="text-2xl">${f.emoji}</div>
+                <div class="text-[10px] font-black text-amber-100 truncate mt-0.5">${f.name}</div>
+            </button>`;
+        }).join('');
+        g.querySelectorAll('[data-kb]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                save.kanbanId = btn.dataset.kb;
+                persist(); renderLobby(); closeModal('modal-kanban'); showBubble(); sfx('click');
+            });
+        });
+    }
+
+    function renderSelect() {
+        const isR = mode === 'ranked';
+        setText('sel-title', isR ? '🏆 排位赛 · 选择出战角色' : '⚔️ 自由对战 · 选择出战角色');
+        document.getElementById('sel-mode-toggle')?.classList.toggle('hidden', isR);
+        const aiBtn = document.getElementById('btn-vs-ai'), p2Btn = document.getElementById('btn-vs-2p');
+        if (aiBtn && p2Btn) {
+            aiBtn.className = `px-2.5 py-0.5 rounded-full text-[10px] font-black ${!vs2P ? 'bg-amber-500 text-black' : 'text-amber-200'}`;
+            p2Btn.className = `px-2.5 py-0.5 rounded-full text-[10px] font-black ${vs2P ? 'bg-rose-500 text-white' : 'text-amber-200'}`;
+        }
+        document.querySelectorAll('.stage-btn').forEach(b => {
+            const onStage = b.dataset.stage === stage;
+            b.className = `stage-btn px-2 py-0.5 rounded-full text-[10px] font-bold ${onStage ? 'bg-sky-500 text-white' : 'text-sky-200/80'}`;
+        });
+        const grid = document.getElementById('select-grid');
+        if (grid) {
+            grid.innerHTML = FIGHTERS.map(f => {
+                const c1 = save.p1Id === f.id ? 'active-p1' : '';
+                const c2 = (!isR && save.p2Id === f.id) ? 'active-p2' : '';
+                return `<button type="button" data-pick="${f.id}" class="sel-card ${c1} ${c2} panel rounded-xl p-2 flex flex-col items-center justify-center gap-0.5 text-center">
+                    <span class="text-2xl leading-none">${f.emoji}</span>
+                    <span class="text-xs font-black text-amber-100 truncate w-full">${f.name}</span>
+                    <span class="text-[9px] text-sky-300 font-bold truncate w-full">${f.skillName}</span>
+                </button>`;
+            }).join('');
+            grid.querySelectorAll('[data-pick]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = btn.dataset.pick;
+                    if (!isR && vs2P && selectSlot === 'p2') save.p2Id = id;
+                    else { save.p1Id = id; save.kanbanId = id; }
+                    persist(); sfx('click'); renderSelect();
+                });
+            });
+        }
+        const f1 = getFDef(save.p1Id), f2 = getFDef(save.p2Id);
+        setText('sel-p1-name', f1.name);
+        setText('sel-p1-skill', `${f1.skillName} / ${f1.superName}`);
+        setText('sel-p2-name', isR ? '按段位自动匹配' : f2.name);
+        setText('sel-p2-skill', isR ? '随机强敌AI' : `${f2.skillName} / ${f2.superName}`);
+    }
+
+    function renderSkins() {
+        const tabs = document.getElementById('skin-tabs');
+        if (tabs) {
+            tabs.innerHTML = FIGHTERS.map(f => `<button type="button" data-stab="${f.id}" class="px-3 py-1 rounded-full text-[11px] font-black whitespace-nowrap border ${skinTab === f.id ? 'bg-amber-500 text-black border-yellow-200' : 'bg-black/50 text-amber-200 border-amber-500/30'}">${f.emoji} ${f.name}</button>`).join('');
+            tabs.querySelectorAll('[data-stab]').forEach(b => b.addEventListener('click', () => { skinTab = b.dataset.stab; sfx('click'); renderSkins(); }));
+        }
+        const f = getFDef(skinTab), grid = document.getElementById('skin-grid');
+        if (!grid) return;
+        grid.innerHTML = f.skins.map(s => {
+            const owned = !!save.owned[s.id], eq = save.eq[f.id] === s.id;
+            const btnTxt = eq ? '已穿戴' : owned ? '穿戴' : (s.eventOnly ? '活动/祈愿获取' : `购买 ${s.cost}💎`);
+            const btnCls = eq ? 'bg-emerald-700 text-white' : owned ? 'bg-sky-600 text-white' : (s.eventOnly ? 'bg-fuchsia-800 text-fuchsia-100' : 'bg-amber-600 text-white');
+            return `<div class="panel rounded-xl p-2.5 flex flex-col justify-between gap-2">
+                <div class="flex items-center gap-2">
+                    <canvas data-mini-f="${f.id}" data-mini-s="${s.id}" width="64" height="72" class="w-16 h-[72px] rounded-lg bg-black/50 border border-white/20 shrink-0"></canvas>
+                    <div class="min-w-0">
+                        <div class="text-xs font-black text-yellow-200 truncate">${s.name}</div>
+                        <div class="text-[10px] text-amber-200/75">${f.name}</div>
+                        <div class="mt-1 flex gap-1">
+                            <span class="w-3 h-3 rounded-full border border-white/40" style="background:${s.hair}"></span>
+                            <span class="w-3 h-3 rounded-full border border-white/40" style="background:${s.outfit}"></span>
+                            <span class="w-3 h-3 rounded-full border border-white/40" style="background:${s.accent}"></span>
+                        </div>
+                    </div>
+                </div>
+                <button type="button" data-skin-act="${s.id}" class="w-full py-1.5 rounded-lg text-[11px] font-black ${btnCls} active:scale-95">${btnTxt}</button>
+            </div>`;
+        }).join('');
+
+        grid.querySelectorAll('canvas[data-mini-f]').forEach(cv => {
+            const mc = cv.getContext('2d');
+            if (!mc) return;
+            const ff = getFDef(cv.dataset.miniF);
+            const ss = ff.skins.find(x => x.id === cv.dataset.miniS) || ff.skins[0];
+            drawFighter(mc, ff.id, ss, 32, 66, 0.42, 1, 0, 'idle', false, true, '');
+        });
+
+        grid.querySelectorAll('[data-skin-act]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const sid = btn.dataset.skinAct;
+                const sk = f.skins.find(x => x.id === sid);
+                if (!sk) return;
+                if (save.owned[sid]) {
+                    save.eq[f.id] = sid; persist(); sfx('click'); renderSkins(); renderLobby(); toast(`已穿戴：${sk.name}`);
+                } else if (sk.eventOnly) {
+                    toast('请前往「活动中心」或「祈愿UP池」获取！');
+                } else if (save.coins >= sk.cost) {
+                    save.coins -= sk.cost; save.owned[sid] = true; save.eq[f.id] = sid;
+                    persist(); syncTop(); sfx('super'); renderSkins(); renderLobby(); toast(`购买并穿戴：${sk.name}`);
+                } else { toast('星穹币不足！'); }
+            });
+        });
+    }
+
+    function renderEvents() {
+        const xb = document.getElementById('btn-claim-xmas');
+        if (xb) {
+            xb.textContent = save.claimedXmas ? '已领取' : '领取';
+            xb.className = `px-4 py-1.5 rounded-lg text-xs font-black shrink-0 ${save.claimedXmas ? 'bg-slate-600 text-slate-300' : 'bg-emerald-600 text-white active:scale-95'}`;
+        }
+        const cg = document.getElementById('checkin-grid');
+        if (cg) {
+            cg.innerHTML = CHECKIN_REWARDS.map((amt, i) => {
+                const d = i + 1, done = save.checkedDays.includes(d);
+                return `<button type="button" data-day="${d}" class="rounded-lg p-2 text-center border ${done ? 'bg-emerald-900/60 border-emerald-400/50 text-emerald-200' : 'bg-black/50 border-amber-500/40 text-amber-100'}">
+                    <div class="text-[9px] font-bold">第${d}天</div>
+                    <div class="text-[10px] font-black">${done ? '✓' : amt}</div>
+                </button>`;
+            }).join('');
+            cg.querySelectorAll('[data-day]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const d = Number(btn.dataset.day);
+                    if (save.checkedDays.includes(d)) return;
+                    save.checkedDays.push(d); save.coins += CHECKIN_REWARDS[d - 1];
+                    persist(); syncTop(); renderEvents(); sfx('click'); toast(`签到第${d}天 +${CHECKIN_REWARDS[d - 1]}💎`);
+                });
+            });
+        }
+        const qg = document.getElementById('quest-grid');
+        if (qg) {
+            qg.innerHTML = QUEST_DEFS.map(q => {
+                const cur = Math.min(q.goal, save[q.stat] || 0);
+                const done = cur >= q.goal, claimed = save.claimedQuests.includes(q.id);
+                const pct = Math.min(100, Math.round((cur / q.goal) * 100));
+                return `<div class="rounded-xl p-2.5 bg-black/50 border border-amber-500/30 flex items-center justify-between gap-2.5">
+                    <div class="min-w-0 flex-1 space-y-1">
+                        <div class="text-[11px] font-black text-amber-100 truncate">${q.title}</div>
+                        <div class="w-full h-1.5 rounded-full bg-black/70 overflow-hidden"><div class="h-full bg-gradient-to-r from-sky-400 to-emerald-400" style="width:${pct}%"></div></div>
+                        <div class="text-[9px] text-amber-200/75">${cur}/${q.goal} · 奖励 ${q.reward}💎</div>
+                    </div>
+                    <button type="button" data-q="${q.id}" ${claimed || !done ? 'disabled' : ''} class="px-3 py-1 rounded-lg text-[10px] font-black shrink-0 ${claimed ? 'bg-slate-700 text-slate-400' : done ? 'bg-emerald-600 text-white active:scale-95' : 'bg-slate-800 text-slate-400'}">${claimed ? '已领' : done ? '领取' : '进行中'}</button>
+                </div>`;
+            }).join('');
+            qg.querySelectorAll('[data-q]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const q = QUEST_DEFS.find(x => x.id === btn.dataset.q);
+                    if (!q || save.claimedQuests.includes(q.id) || (save[q.stat] || 0) < q.goal) return;
+                    save.claimedQuests.push(q.id); save.coins += q.reward;
+                    persist(); syncTop(); renderEvents(); sfx('super'); toast(`任务奖励 +${q.reward}💎`);
+                });
+            });
+        }
+    }
+
+    function renderGacha() {
+        const tabs = document.getElementById('gacha-tabs');
+        if (tabs) {
+            tabs.innerHTML = GACHA_BANNERS.map(b => `<button type="button" data-gtab="${b.id}" class="gacha-tab ${gachaTab === b.id ? 'active' : ''} px-3 py-1 rounded-full text-[11px] font-black whitespace-nowrap border border-white/25 bg-black/50 text-amber-100">${b.emoji} ${b.title}</button>`).join('');
+            tabs.querySelectorAll('[data-gtab]').forEach(btn => btn.addEventListener('click', () => { gachaTab = btn.dataset.gtab; sfx('click'); renderGacha(); }));
+        }
+        const b = GACHA_BANNERS.find(x => x.id === gachaTab) || GACHA_BANNERS[0];
+        setText('gb-rarity', `★ ${b.rarity} ★`);
+        setText('gb-title', b.title);
+        setText('gb-desc', b.desc);
+        const orb = document.getElementById('gb-orb');
+        if (orb) { orb.textContent = b.emoji; orb.style.background = `linear-gradient(135deg, ${b.col}, ${b.col2})`; }
+        setText('gacha-pity-badge', `UP保底 ${save.pity50 || 0}/50`);
+        setText('gacha-pity-10', `稀有保底: ${save.pity10 || 0} / 10`);
+        setText('gacha-pity-50', `当期UP保底: ${save.pity50 || 0} / 50`);
+        const bar = document.getElementById('gacha-pity-bar');
+        if (bar) bar.style.width = `${Math.min(100, ((save.pity50 || 0) / 50) * 100)}%`;
+    }
+
+    function doGachaPull(count) {
+        const cost = count === 10 ? 2700 : 300;
+        if (save.coins < cost) return toast(`星穹币不足！需要 ${cost}💎`);
+        save.coins -= cost;
+        const b = GACHA_BANNERS.find(x => x.id === gachaTab) || GACHA_BANNERS[0];
+        const allSkins = [];
+        FIGHTERS.forEach(f => f.skins.forEach(s => { if (s.cost > 0 || s.eventOnly) allSkins.push({ f, s }); }));
+        const results = [];
+        for (let i = 0; i < count; i++) {
+            save.pulls = (save.pulls || 0) + 1;
+            save.pity10 = (save.pity10 || 0) + 1;
+            save.pity50 = (save.pity50 || 0) + 1;
+            const r = Math.random();
+            if (save.pity50 >= 50 || r < 0.04) {
+                const uf = getFDef(b.fid), us = uf.skins.find(s => s.id === b.sid) || uf.skins[1];
+                const dup = !!save.owned[us.id];
+                save.owned[us.id] = true;
+                if (dup) save.coins += 800;
+                save.pity50 = 0; save.pity10 = 0;
+                results.push({ name: us.name, sub: uf.name, rarity: '限定UP', col: b.col, col2: b.col2, dup, refund: 800 });
+            } else if (save.pity10 >= 10 || r < 0.22) {
+                const pick = allSkins[Math.floor(Math.random() * allSkins.length)];
+                const dup = !!save.owned[pick.s.id];
+                save.owned[pick.s.id] = true;
+                if (dup) save.coins += 350;
+                save.pity10 = 0;
+                results.push({ name: pick.s.name, sub: pick.f.name, rarity: '史诗', col: pick.s.hair, col2: pick.s.accent, dup, refund: 350 });
+            } else {
+                const amt = 100 + Math.floor(Math.random() * 150);
+                save.coins += amt;
+                results.push({ name: `+${amt} 星穹币`, sub: '星光补给', rarity: '普通', col: '#334155', col2: '#64748b', dup: false, refund: 0 });
+            }
+        }
+        persist(); syncTop(); renderGacha(); sfx('super');
+        setText('gacha-res-title', count === 10 ? '✨ 十连祈愿结果' : '✨ 单抽祈愿结果');
+        const grid = document.getElementById('gacha-res-grid');
+        if (grid) {
+            grid.innerHTML = results.map((it, idx) => {
+                const border = it.rarity === '限定UP' ? 'border-yellow-300 shadow-[0_0_16px_rgba(250,204,21,0.7)]' : it.rarity === '史诗' ? 'border-fuchsia-400' : 'border-white/20';
+                const badge = it.rarity === '限定UP' ? 'bg-amber-500 text-black' : it.rarity === '史诗' ? 'bg-fuchsia-600 text-white' : 'bg-slate-600 text-slate-200';
+                return `<div class="gacha-card rounded-xl p-2 bg-black/70 border-2 ${border} flex flex-col items-center text-center gap-1" style="animation-delay:${idx * 55}ms">
+                    <span class="px-1.5 py-0.5 rounded-full text-[8px] font-black ${badge}">${it.rarity}</span>
+                    <div class="w-10 h-10 rounded-full border-2 border-white/80" style="background:linear-gradient(135deg,${it.col},${it.col2})"></div>
+                    <div class="text-[10px] font-black text-white leading-tight truncate w-full">${it.name}</div>
+                    <div class="text-[8px] text-amber-200/80">${it.dup ? `重复转化+${it.refund}💎` : it.sub}</div>
+                </div>`;
+            }).join('');
+        }
+        const fl = document.getElementById('gacha-flash');
+        if (fl) { fl.classList.remove('star-burst'); void fl.offsetWidth; fl.classList.add('star-burst'); }
+        openModal('modal-gacha-res');
+    }
+
+    function renderStats() {
+        const g = document.getElementById('stats-grid');
+        if (!g) return;
+        const wr = save.matches ? Math.round((save.wins / save.matches) * 100) : 0;
+        const ownedCount = Object.keys(save.owned || {}).length;
+        const items = [
+            ['当前段位', `${getRankName(save.rankPoints)} (${save.rankPoints})`],
+            ['总对战场次', save.matches || 0],
+            ['胜场 / 负场', `${save.wins || 0} / ${save.losses || 0}`],
+            ['胜率', `${wr}%`],
+            ['当前 / 最高连胜', `${save.streak || 0} / ${save.bestStreak || 0}`],
+            ['EX 超必杀次数', save.supers || 0],
+            ['累计祈愿次数', save.pulls || 0],
+            ['已拥有皮肤', `${ownedCount} / 24`]
+        ];
+        g.innerHTML = items.map(([k, v]) => `<div class="rounded-xl p-2.5 bg-black/50 border border-amber-500/30 text-center"><div class="text-[10px] text-amber-200/75 font-bold">${k}</div><div class="text-sm sm:text-base font-black text-yellow-200 mt-0.5">${v}</div></div>`).join('');
+    }
+
+    /* ==================== 音效合成器 ==================== */
+    let actx = null;
+    function sfx(type) {
+        if (save.muted) return;
+        try {
+            if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+            if (actx.state === 'suspended') actx.resume();
+            const o = actx.createOscillator(), g = actx.createGain();
+            o.connect(g); g.connect(actx.destination);
+            const t = actx.currentTime;
+            if (type === 'click') {
+                o.frequency.setValueAtTime(620, t); o.frequency.exponentialRampToValueAtTime(920, t + 0.05);
+                g.gain.setValueAtTime(0.08, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.06);
+                o.start(t); o.stop(t + 0.07);
+            } else if (type === 'hit') {
+                o.type = 'sawtooth'; o.frequency.setValueAtTime(190, t); o.frequency.exponentialRampToValueAtTime(55, t + 0.09);
+                g.gain.setValueAtTime(0.14, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.1);
+                o.start(t); o.stop(t + 0.11);
+            } else if (type === 'super') {
+                o.type = 'triangle'; o.frequency.setValueAtTime(220, t); o.frequency.exponentialRampToValueAtTime(880, t + 0.25);
+                g.gain.setValueAtTime(0.18, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
+                o.start(t); o.stop(t + 0.36);
+            } else if (type === 'round') {
+                o.type = 'square'; o.frequency.setValueAtTime(360, t); o.frequency.setValueAtTime(540, t + 0.09);
+                g.gain.setValueAtTime(0.09, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+                o.start(t); o.stop(t + 0.24);
+            }
+        } catch (e) {}
+    }
+
+    /* ==================== Canvas 绘制工具 ==================== */
+    const bgCan = document.getElementById('lobby-bg-canvas'), bgCtx = bgCan ? bgCan.getContext('2d') : null;
+    const lWrap = document.getElementById('lobby-canvas-wrap');
+    const lCan = document.getElementById('lobby-canvas'), lCtx = lCan ? lCan.getContext('2d') : null;
+    const bCan = document.getElementById('battle-canvas'), ctx = bCan ? bCan.getContext('2d') : null;
+    const bgStars = Array.from({ length: 44 }, () => ({
+        x: Math.random(), y: Math.random(), s: 1.5 + Math.random() * 3,
+        vx: -0.00018 - Math.random() * 0.00025, vy: 0.00025 + Math.random() * 0.00045,
+        pink: Math.random() < 0.45, rot: Math.random() * 6
+    }));
+    const mapleLeaves = Array.from({ length: 24 }, () => ({
+        x: Math.random() * 1280, y: Math.random() * 720, s: 4 + Math.random() * 5,
+        vx: -1.4 - Math.random() * 1.4, vy: 1.2 + Math.random() * 1.4, rot: Math.random() * 6
+    }));
+
+    function star4(c, x, y, r) {
+        c.beginPath();
+        for (let i = 0; i < 8; i++) {
+            const rad = i % 2 === 0 ? r : r * 0.34, a = (i * Math.PI) / 4;
+            const px = x + Math.cos(a) * rad, py = y + Math.sin(a) * rad;
+            if (i === 0) c.moveTo(px, py); else c.lineTo(px, py);
+        }
+        c.closePath(); c.fill();
+    }
+
+    function resizeBg() {
+        if (!bgCan || !bgCtx) return;
+        const r = bgCan.getBoundingClientRect(); if (r.width < 10 || r.height < 10) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        bgCan.width = Math.floor(r.width * dpr); bgCan.height = Math.floor(r.height * dpr);
+        bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    function resizeLobby() {
+        if (!lCan || !lCtx || !lWrap) return;
+        const r = lWrap.getBoundingClientRect(); if (r.width < 10 || r.height < 10) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        lCan.width = Math.floor(r.width * dpr); lCan.height = Math.floor(r.height * dpr);
+        lCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    let bScale = 1, bOffX = 0, bOffY = 0;
+    function resizeBattle() {
+        if (!bCan || !ctx) return;
+        const r = bCan.getBoundingClientRect(); if (r.width < 10 || r.height < 10) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        bCan.width = Math.floor(r.width * dpr); bCan.height = Math.floor(r.height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        bScale = Math.min(r.width / 1280, r.height / 720);
+        bOffX = (r.width - 1280 * bScale) / 2;
+        bOffY = (r.height - 720 * bScale) / 2;
+    }
+
+    function drawAuroraBg(t) {
+        if (!bgCan || !bgCtx || view === 'battle') return;
+        const r = bgCan.getBoundingClientRect(); if (r.width < 20 || r.height < 20) return;
+        const w = r.width, h = r.height;
+        const base = bgCtx.createLinearGradient(0, 0, w, h);
+        base.addColorStop(0, '#060314'); base.addColorStop(0.5, '#13072b'); base.addColorStop(1, '#06182c');
+        bgCtx.fillStyle = base; bgCtx.fillRect(0, 0, w, h);
+        bgCtx.save(); bgCtx.globalCompositeOperation = 'screen';
+        [[0.25, '#22d3ee', 0.16], [0.55, '#ec4899', 0.13], [0.8, '#f59e0b', 0.1]].forEach(([py, col, alpha], i) => {
+            bgCtx.beginPath(); bgCtx.moveTo(0, h);
+            for (let x = 0; x <= w; x += 60) {
+                const y = h * py + Math.sin(x * 0.005 + t * 0.65 + i * 2) * 34 + Math.cos(x * 0.01 - t * 0.4) * 18;
+                bgCtx.lineTo(x, y);
+            }
+            bgCtx.lineTo(w, h); bgCtx.closePath();
+            bgCtx.fillStyle = col; bgCtx.globalAlpha = alpha; bgCtx.fill();
+        });
+        bgCtx.restore();
+        bgCtx.fillStyle = 'rgba(5,3,15,0.65)';
+        for (let i = 0; i < 16; i++) {
+            const bw = w / 15, bh = h * (0.14 + ((i * 37) % 10) * 0.018);
+            bgCtx.fillRect(i * bw - 4, h - bh, bw - 2, bh);
+        }
+        bgStars.forEach(p => {
+            p.x += p.vx; p.y += p.vy; p.rot += 0.025;
+            if (p.y > 1.05) { p.y = -0.05; p.x = Math.random(); }
+            if (p.x < -0.05) p.x = 1.05;
+            bgCtx.save(); bgCtx.translate(p.x * w, p.y * h); bgCtx.rotate(p.rot);
+            if (p.pink) { bgCtx.fillStyle = 'rgba(244,114,182,0.55)'; bgCtx.beginPath(); bgCtx.ellipse(0, 0, p.s * 1.4, p.s * 0.75, 0, 0, Math.PI * 2); bgCtx.fill(); }
+            else { bgCtx.fillStyle = 'rgba(254,240,138,0.65)'; star4(bgCtx, 0, 0, p.s * 1.2); }
+            bgCtx.restore();
+        });
+    }
+
+    /* ==================== 8位AI娘 Q版建模与动作 ==================== */
+    function drawFighter(c, fid, sk, x, y, sc, face, t, state, crouch, isLobby, atkType) {
+        c.save();
+        c.translate(x, y);
+        const isKick = state === 'atk' && atkType === 'k' && !crouch;
+        const isSweep = state === 'atk' && atkType === 'k' && crouch;
+        const isPunch = state === 'atk' && atkType !== 'k';
+        c.scale(sc * face, sc * (crouch ? 0.74 : 1));
+        const bob = state === 'hit' ? 0 : Math.sin(t * 2.2) * (isLobby ? 2.5 : 3);
+        const lean = isKick ? -0.18 : isSweep ? -0.08 : isPunch ? 0.16 : state === 'hit' ? -0.22 : state === 'super' ? 0.08 : 0;
+        c.rotate(lean);
+        const outline = '#1e1b2e';
+        c.lineJoin = 'round';
+        c.lineCap = 'round';
+
+        // 地面阴影
+        c.fillStyle = 'rgba(0,0,0,0.42)';
+        c.beginPath(); c.ellipse(0, 0, isSweep ? 48 : 36, 9, 0, 0, Math.PI * 2); c.fill();
+
+        // 腿脚（支持站姿 / 高踢 / 扫堂腿）
+        c.fillStyle = sk.skin; c.strokeStyle = outline; c.lineWidth = 2;
+        if (isKick) {
+            c.fillRect(-13, -34, 9, 30); c.strokeRect(-13, -34, 9, 30);
+            c.fillStyle = fid === 'gemini' || fid === 'deepseek' ? '#f8fafc' : sk.outfit;
+            c.fillRect(-14, -15, 11, 12);
+            c.fillStyle = sk.outfit; c.fillRect(-16, -7, 15, 7);
+            c.save(); c.translate(6, -34); c.rotate(-0.98);
+            c.fillStyle = sk.skin; c.fillRect(-4, 0, 10, 44); c.strokeRect(-4, 0, 10, 44);
+            c.fillStyle = fid === 'gemini' || fid === 'deepseek' ? '#f8fafc' : sk.outfit;
+            c.fillRect(-5, 24, 12, 14);
+            c.fillStyle = sk.outfit; c.fillRect(-6, 36, 16, 9);
+            c.fillStyle = sk.accent; c.beginPath(); c.arc(2, 42, 7, 0, Math.PI * 2); c.fill();
+            c.restore();
+        } else if (isSweep) {
+            c.fillRect(-14, -22, 10, 20); c.strokeRect(-14, -22, 10, 20);
+            c.fillStyle = sk.outfit; c.fillRect(-17, -7, 15, 7);
+            c.save(); c.translate(4, -10);
+            c.fillStyle = sk.skin; c.fillRect(0, -5, 52, 10); c.strokeRect(0, -5, 52, 10);
+            c.fillStyle = fid === 'gemini' || fid === 'deepseek' ? '#f8fafc' : sk.outfit;
+            c.fillRect(30, -6, 14, 12);
+            c.fillStyle = sk.outfit; c.fillRect(42, -6, 13, 12);
+            c.fillStyle = sk.accent; c.beginPath(); c.arc(54, 0, 7, 0, Math.PI * 2); c.fill();
+            c.restore();
+        } else {
+            c.fillRect(-13, -34, 9, 30); c.strokeRect(-13, -34, 9, 30);
+            c.fillRect(5, -34, 9, 30); c.strokeRect(5, -34, 9, 30);
+            c.fillStyle = fid === 'gemini' || fid === 'deepseek' ? '#f8fafc' : sk.outfit;
+            c.fillRect(-14, -15, 11, 12); c.fillRect(4, -15, 11, 12);
+            c.fillStyle = sk.outfit;
+            c.fillRect(-16, -7, 15, 7); c.fillRect(3, -7, 15, 7);
+        }
+
+        // 后发
+        const hGrad = c.createLinearGradient(0, -148 + bob, 0, -45 + bob);
+        hGrad.addColorStop(0, sk.hair); hGrad.addColorStop(1, sk.hair2);
+        c.fillStyle = hGrad; c.strokeStyle = outline; c.lineWidth = 2.2;
+        if (fid === 'grok' || fid === 'gemini') {
+            c.beginPath(); c.ellipse(-34, -92 + bob, 13, 38, 0.25, 0, Math.PI * 2); c.fill(); c.stroke();
+            c.beginPath(); c.ellipse(30, -92 + bob, 13, 38, -0.2, 0, Math.PI * 2); c.fill(); c.stroke();
+        } else {
+            c.beginPath(); c.ellipse(-4, -96 + bob, 36, 48, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+        }
+
+        // 服装
+        c.fillStyle = sk.outfit; c.strokeStyle = outline; c.lineWidth = 2.2;
+        if (fid === 'grok') {
+            c.fillStyle = sk.accent;
+            c.beginPath(); c.moveTo(-26, -32 + bob); c.lineTo(26, -32 + bob); c.lineTo(14, -68 + bob); c.lineTo(-14, -68 + bob); c.closePath(); c.fill();
+            c.fillStyle = sk.outfit;
+            c.beginPath(); c.moveTo(-28, -36 + bob); c.lineTo(28, -36 + bob); c.lineTo(14, -84 + bob); c.lineTo(-14, -84 + bob); c.closePath(); c.fill(); c.stroke();
+        } else {
+            c.beginPath(); c.moveTo(-26, -32 + bob); c.lineTo(26, -32 + bob); c.lineTo(14, -84 + bob); c.lineTo(-14, -84 + bob); c.closePath(); c.fill(); c.stroke();
+        }
+        if (fid === 'deepseek') {
+            c.fillStyle = '#f8fafc';
+            c.beginPath(); c.moveTo(-14, -34 + bob); c.lineTo(14, -34 + bob); c.lineTo(11, -74 + bob); c.lineTo(-11, -74 + bob); c.closePath(); c.fill();
+            c.fillStyle = sk.hair; c.beginPath(); c.ellipse(0, -48 + bob, 6, 4, 0, 0, Math.PI * 2); c.fill();
+        } else if (fid === 'claude') {
+            c.fillStyle = '#1e1b2e'; c.fillRect(-13, -72 + bob, 26, 12);
+            c.fillStyle = sk.accent; c.fillRect(-4, -68 + bob, 8, 28);
+        } else if (fid === 'kimi') {
+            c.fillStyle = '#f8fafc';
+            c.beginPath(); c.moveTo(-10, -32 + bob); c.lineTo(10, -32 + bob); c.lineTo(8, -78 + bob); c.lineTo(-8, -78 + bob); c.closePath(); c.fill();
+            c.fillStyle = sk.accent; c.beginPath(); c.arc(0, -76 + bob, 4, 0, Math.PI * 2); c.fill();
+        } else if (fid === 'qinghua') {
+            c.fillStyle = sk.accent; c.fillRect(-15, -70 + bob, 30, 6);
+            c.beginPath(); c.arc(0, -46 + bob, 8, 0, Math.PI * 2); c.strokeStyle = sk.accent; c.lineWidth = 2; c.stroke();
+        } else if (fid === 'gemini') {
+            c.fillStyle = '#f8fafc'; c.fillRect(-23, -38 + bob, 46, 5);
+            c.fillStyle = sk.accent; star4(c, 0, -72 + bob, 6);
+        } else if (fid === 'zai') {
+            c.fillStyle = sk.hair; c.fillRect(-12, -84 + bob, 24, 14);
+            c.fillStyle = sk.accent; c.fillRect(-4, -76 + bob, 8, 3);
+        }
+
+        // 头部与五官
+        c.fillStyle = sk.skin; c.strokeStyle = outline; c.lineWidth = 2.4;
+        c.beginPath(); c.arc(0, -112 + bob, 28, 0, Math.PI * 2); c.fill(); c.stroke();
+        c.fillStyle = 'rgba(251, 113, 133, 0.35)';
+        c.beginPath(); c.ellipse(-12, -104 + bob, 5, 3, 0, 0, Math.PI * 2); c.fill();
+        c.beginPath(); c.ellipse(14, -104 + bob, 5, 3, 0, 0, Math.PI * 2); c.fill();
+        if (fid === 'gemini') {
+            c.fillStyle = '#f43f5e'; c.beginPath(); c.ellipse(-7, -110 + bob, 5, 6.5, 0, 0, Math.PI * 2); c.fill();
+            c.fillStyle = '#f59e0b'; c.beginPath(); c.ellipse(12, -110 + bob, 5, 6.5, 0, 0, Math.PI * 2); c.fill();
+        } else if (fid === 'grok') {
+            c.fillStyle = '#2563eb'; c.beginPath(); c.ellipse(-7, -110 + bob, 5, 6.5, 0, 0, Math.PI * 2); c.fill();
+            c.beginPath(); c.ellipse(12, -110 + bob, 5, 6.5, 0, 0, Math.PI * 2); c.fill();
+        } else {
+            c.fillStyle = sk.accent === '#fde047' || sk.accent === '#f8fafc' ? '#334155' : sk.accent;
+            c.beginPath(); c.ellipse(-7, -110 + bob, 4.8, 6.2, 0, 0, Math.PI * 2); c.fill();
+            c.beginPath(); c.ellipse(12, -110 + bob, 4.8, 6.2, 0, 0, Math.PI * 2); c.fill();
+        }
+        c.fillStyle = '#ffffff';
+        c.beginPath(); c.arc(-5.5, -112.5 + bob, 2, 0, Math.PI * 2); c.arc(13.5, -112.5 + bob, 2, 0, Math.PI * 2); c.fill();
+        c.strokeStyle = '#9f1239'; c.lineWidth = 1.6;
+        c.beginPath(); c.arc(3, -101 + bob, 4, 0.1, Math.PI - 0.1); c.stroke();
+        if (fid === 'grok') { c.fillStyle = '#fff'; c.fillRect(5, -100 + bob, 2.5, 2.5); }
+
+        // 刘海
+        c.fillStyle = hGrad; c.strokeStyle = outline; c.lineWidth = 2;
+        c.beginPath(); c.arc(0, -118 + bob, 29, Math.PI * 0.98, Math.PI * 2.02);
+        c.lineTo(22, -112 + bob); c.lineTo(8, -120 + bob); c.lineTo(0, -110 + bob); c.lineTo(-10, -120 + bob); c.lineTo(-22, -112 + bob);
+        c.closePath(); c.fill(); c.stroke();
+        if (fid === 'qinghua') {
+            c.fillStyle = hGrad;
+            c.beginPath(); c.ellipse(24, -84 + bob, 7, 22, 0.12, 0, Math.PI * 2); c.fill(); c.stroke();
+        }
+
+        // 头饰/角/耳
+        if (fid === 'gemini') {
+            c.fillStyle = sk.hair;
+            c.beginPath(); c.moveTo(-22, -134 + bob); c.lineTo(-26, -158 + bob); c.lineTo(-6, -142 + bob); c.closePath(); c.fill(); c.stroke();
+            c.beginPath(); c.moveTo(8, -142 + bob); c.lineTo(26, -158 + bob); c.lineTo(24, -134 + bob); c.closePath(); c.fill(); c.stroke();
+            c.fillStyle = '#f9a8d4';
+            c.beginPath(); c.moveTo(-19, -137 + bob); c.lineTo(-23, -151 + bob); c.lineTo(-10, -141 + bob); c.closePath(); c.fill();
+            c.beginPath(); c.moveTo(12, -141 + bob); c.lineTo(23, -151 + bob); c.lineTo(21, -137 + bob); c.closePath(); c.fill();
+        } else if (fid === 'dragon') {
+            c.fillStyle = '#f1f5f9';
+            c.beginPath(); c.moveTo(-14, -140 + bob); c.quadraticCurveTo(-28, -166 + bob, -12, -174 + bob); c.lineTo(-4, -142 + bob); c.closePath(); c.fill(); c.stroke();
+            c.beginPath(); c.moveTo(10, -142 + bob); c.quadraticCurveTo(28, -166 + bob, 14, -174 + bob); c.lineTo(22, -138 + bob); c.closePath(); c.fill(); c.stroke();
+        } else if (fid === 'deepseek') {
+            c.fillStyle = '#f8fafc';
+            c.beginPath(); c.ellipse(0, -143 + bob, 24, 6, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+        } else if (fid === 'grok') {
+            c.fillStyle = '#18181b';
+            c.beginPath(); c.moveTo(-28, -136 + bob); c.lineTo(-38, -148 + bob); c.lineTo(-18, -144 + bob); c.closePath(); c.fill();
+            c.beginPath(); c.moveTo(28, -136 + bob); c.lineTo(38, -148 + bob); c.lineTo(18, -144 + bob); c.closePath(); c.fill();
+        } else if (fid === 'claude') {
+            c.fillStyle = '#f59e0b';
+            c.beginPath(); c.arc(20, -138 + bob, 8, 0, Math.PI * 2); c.fill(); c.stroke();
+            c.fillStyle = '#78350f'; c.beginPath(); c.arc(20, -138 + bob, 3.5, 0, Math.PI * 2); c.fill();
+        } else if (fid === 'kimi') {
+            c.fillStyle = '#f8fafc';
+            c.beginPath(); c.ellipse(0, -143 + bob, 23, 5, 0, 0, Math.PI * 2); c.fill();
+            c.fillStyle = '#ec4899'; c.beginPath(); c.moveTo(18, -146 + bob); c.lineTo(28, -138 + bob); c.lineTo(14, -136 + bob); c.closePath(); c.fill();
+        } else if (fid === 'zai') {
+            c.fillStyle = sk.hair;
+            c.beginPath(); c.moveTo(-24, -132 + bob); c.lineTo(-32, -162 + bob); c.lineTo(-8, -140 + bob); c.closePath(); c.fill(); c.stroke();
+            c.beginPath(); c.moveTo(8, -140 + bob); c.lineTo(32, -162 + bob); c.lineTo(24, -132 + bob); c.closePath(); c.fill(); c.stroke();
+            c.fillStyle = '#18181b';
+            c.beginPath(); c.roundRect(-18, -142 + bob, 36, 12, 6); c.fill(); c.stroke();
+        } else if (fid === 'qinghua') {
+            c.fillStyle = sk.accent;
+            c.beginPath(); c.ellipse(-6, -144 + bob, 22, 8, -0.22, 0, Math.PI * 2); c.fill(); c.stroke();
+        }
+
+        // 攻击弧光特效
+        if (isPunch) {
+            c.save();
+            c.fillStyle = sk.skin; c.strokeStyle = outline; c.lineWidth = 2;
+            c.fillRect(10, -78 + bob, 36, 9); c.strokeRect(10, -78 + bob, 36, 9);
+            c.fillStyle = sk.weapon;
+            c.beginPath(); c.arc(48, -73 + bob, 11, 0, Math.PI * 2); c.fill(); c.stroke();
+            c.strokeStyle = sk.accent; c.lineWidth = 5; c.globalAlpha = 0.9;
+            c.beginPath(); c.arc(28, -73 + bob, 36, -0.85, 0.85); c.stroke();
+            c.strokeStyle = '#ffffff'; c.lineWidth = 2.5;
+            c.beginPath(); c.arc(31, -73 + bob, 32, -0.65, 0.65); c.stroke();
+            c.restore();
+        } else if (isKick) {
+            c.save();
+            c.strokeStyle = sk.accent; c.lineWidth = 9; c.globalAlpha = 0.85;
+            c.beginPath(); c.arc(10, -48 + bob, 58, -1.25, 0.35); c.stroke();
+            c.strokeStyle = sk.weapon; c.lineWidth = 5;
+            c.beginPath(); c.arc(10, -48 + bob, 52, -1.1, 0.25); c.stroke();
+            c.strokeStyle = '#ffffff'; c.lineWidth = 2.5;
+            c.beginPath(); c.arc(10, -48 + bob, 56, -0.95, 0.15); c.stroke();
+            c.restore();
+        } else if (isSweep) {
+            c.save();
+            c.strokeStyle = sk.accent; c.lineWidth = 7; c.globalAlpha = 0.9;
+            c.beginPath(); c.arc(18, -6, 52, -0.45, 0.18); c.stroke();
+            c.strokeStyle = '#ffffff'; c.lineWidth = 2.5;
+            c.beginPath(); c.arc(18, -6, 48, -0.35, 0.12); c.stroke();
+            c.restore();
+        }
+        c.restore();
+    }
+
+    function drawStage(t) {
+        if (!ctx) return;
+        const g = ctx.createLinearGradient(0, 0, 0, 720);
+        if (stage === 'sky') {
+            g.addColorStop(0, '#0f172a'); g.addColorStop(0.55, '#3b0764'); g.addColorStop(1, '#1e3a8a');
+            ctx.fillStyle = g; ctx.fillRect(0, 0, 1280, 720);
+            ctx.strokeStyle = 'rgba(253,224,71,0.35)'; ctx.lineWidth = 4;
+            ctx.beginPath(); ctx.ellipse(640, 290, 260, 75, t * 0.08, 0, Math.PI * 2); ctx.stroke();
+            ctx.fillStyle = 'rgba(15,23,42,0.85)'; ctx.fillRect(0, 560, 1280, 160);
+            ctx.fillStyle = '#38bdf8'; ctx.fillRect(0, 560, 1280, 4);
+        } else if (stage === 'maple') {
+            g.addColorStop(0, '#450a0a'); g.addColorStop(0.55, '#9a3412'); g.addColorStop(1, '#431407');
+            ctx.fillStyle = g; ctx.fillRect(0, 0, 1280, 720);
+            ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(640, 240, 95, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#29150e'; ctx.fillRect(0, 560, 1280, 160);
+            ctx.fillStyle = '#f97316'; ctx.fillRect(0, 560, 1280, 4);
+            mapleLeaves.forEach(lf => {
+                lf.x += lf.vx; lf.y += lf.vy; lf.rot += 0.04;
+                if (lf.y > 720) { lf.y = -10; lf.x = Math.random() * 1280; }
+                if (lf.x < -10) lf.x = 1290;
+                ctx.save(); ctx.translate(lf.x, lf.y); ctx.rotate(lf.rot);
+                ctx.fillStyle = 'rgba(249,115,22,0.85)'; ctx.beginPath(); ctx.ellipse(0, 0, lf.s, lf.s * 0.55, 0, 0, Math.PI * 2); ctx.fill();
+                ctx.restore();
+            });
+        } else {
+            g.addColorStop(0, '#090420'); g.addColorStop(0.6, '#1e1b4b'); g.addColorStop(1, '#0f172a');
+            ctx.fillStyle = g; ctx.fillRect(0, 0, 1280, 720);
+            ctx.fillStyle = 'rgba(12,10,30,0.9)';
+            for (let i = 0; i < 14; i++) ctx.fillRect(i * 96, 260 + ((i * 53) % 140), 82, 320);
+            ctx.fillStyle = '#111827'; ctx.fillRect(0, 560, 1280, 160);
+            ctx.strokeStyle = 'rgba(56,189,248,0.45)'; ctx.lineWidth = 2;
+            for (let x = -200; x <= 1480; x += 120) { ctx.beginPath(); ctx.moveTo(x, 560); ctx.lineTo(640 + (x - 640) * 1.9, 720); ctx.stroke(); }
+            ctx.fillStyle = '#ec4899'; ctx.fillRect(0, 560, 1280, 4);
+        }
+    }
+
+    /* ==================== 战斗引擎 ==================== */
+    const GROUND_Y = 580;
+    let p1 = null, p2 = null, projs = [], parts = [], ghosts = [], effects = [], popups = [];
+    let p1Wins = 0, p2Wins = 0, roundNo = 1, timer = 99, secAcc = 0;
+    let introT = 0, hitstop = 0, shake = 0, superFlash = 0, superText = '', lastLoopTime = 0;
+    const keys = {}, joy = { x: 0, y: 0, active: false };
+
+    function makeFighter(fid, x, isP1) {
+        const def = getFDef(fid), sk = getSkin(fid);
+        return {
+            id: fid, def, sk, isP1, x, y: GROUND_Y, vx: 0, vy: 0, face: isP1 ? 1 : -1,
+            hp: 1000, maxHp: 1000, energy: 100,
+            st: 'idle', stT: 0, crouch: false, cd: 0,
+            atkType: '', canCancel: false, combo: 0, comboT: 0,
+            scaleX: 1, scaleY: 1, slowT: 0, shieldT: 0, droneT: 0, droneShots: 0
+        };
+    }
+
+    function clearAllInput() {
+        Object.keys(keys).forEach(k => delete keys[k]);
+        joy.x = 0; joy.y = 0; joy.active = false;
+        const knob = document.getElementById('joy-knob');
+        if (knob) knob.style.transform = 'translate(-50%, -50%)';
+    }
+
+    function startMatch() {
+        p1Wins = 0; p2Wins = 0; roundNo = 1;
+        const p2id = mode === 'ranked' ? FIGHTERS[Math.floor(Math.random() * FIGHTERS.length)].id : save.p2Id;
+        p1 = makeFighter(save.p1Id, 340, true);
+        p2 = makeFighter(p2id, 940, false);
+        showView('battle');
+        startRound();
+    }
+
+    function startRound() {
+        [p1, p2].forEach((f, idx) => {
+            if (!f) return;
+            f.x = idx === 0 ? 110 : 1170; f.y = GROUND_Y; f.vx = 0; f.vy = 0;
+            f.hp = 1000; f.st = 'idle'; f.stT = 0; f.crouch = false;
+            f.cd = 0; f.canCancel = false; f.combo = 0; f.comboT = 0;
+            f.slowT = 0; f.shieldT = 0; f.droneT = 0; f.scaleX = 1; f.scaleY = 1;
+        });
+        projs = []; parts = []; ghosts = []; effects = []; popups = [];
+        timer = 99; secAcc = 0; introT = 85; superFlash = 0; battleState = 'intro';
+        sfx('round'); syncHud();
+    }
+
+    function spawnSparks(x, y, col, n = 10) {
+        for (let i = 0; i < n; i++) {
+            const a = Math.random() * Math.PI * 2, sp = 3.5 + Math.random() * 9;
+            parts.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, r: 3 + Math.random() * 4.5, col, life: 22 });
+        }
+    }
+
+    function addRing(x, y, col, maxR = 90) {
+        effects.push({ type: 'ring', x, y, r: 10, maxR, col, life: 16, maxLife: 16 });
+    }
+
+    function applyDmg(att, def, dmg, kb, energyGain = 14, liftY = 0) {
+        if (!att || !def || def.hp <= 0) return;
+        const actualDmg = def.shieldT > 0 ? Math.round(dmg * 0.45) : dmg;
+        def.hp = Math.max(0, def.hp - actualDmg);
+        def.st = 'hit'; def.stT = 15; def.vx = att.face * kb;
+        if (liftY) { def.vy = liftY; def.y = Math.min(def.y, GROUND_Y - 2); }
+        att.energy = Math.min(300, att.energy + energyGain);
+        def.energy = Math.min(300, def.energy + 8);
+        att.combo = (att.combo || 0) + 1;
+        att.comboT = 48;
+        hitstop = actualDmg >= 90 ? 6 : actualDmg >= 60 ? 4 : 3;
+        shake = Math.max(shake, actualDmg >= 90 ? 14 : 7);
+        popups.push({
+            x: def.x + (Math.random() - 0.5) * 32,
+            y: def.y - 115,
+            vy: -2.4,
+            txt: `-${actualDmg}`,
+            col: actualDmg >= 120 ? '#f472b6' : actualDmg >= 70 ? '#fde047' : '#ffffff',
+            size: actualDmg >= 120 ? 34 : actualDmg >= 70 ? 28 : 22,
+            life: 32,
+            maxLife: 32
+        });
+        spawnSparks(def.x, def.y - 72, att.sk.accent, actualDmg >= 90 ? 18 : 14);
+        addRing(def.x, def.y - 72, att.sk.weapon, actualDmg >= 90 ? 130 : 72);
+        effects.push({ type: 'cross', x: def.x, y: def.y - 72, r: actualDmg >= 90 ? 48 : 28, col: '#fef08a', life: 12, maxLife: 12 });
+        if (actualDmg >= 90) addRing(def.x, def.y - 72, '#ffffff', 95);
+        sfx('hit');
+        syncHud();
+    }
+
+    function doAttack(f, opp, type) {
+        if (!f || !opp || battleState !== 'fight' || f.st === 'hit') return;
+        const allowCancel = f.canCancel && f.atkType === 'j' && (type === 'k' || type === 'u' || type === 'i');
+        if (f.cd > 0 && !allowCancel) return;
+
+        f.face = opp.x >= f.x ? 1 : -1;
+        f.atkType = type;
+
+        if (type === 'j') {
+            f.st = 'atk'; f.stT = 10; f.cd = 11; f.canCancel = true;
+            f.scaleX = 1.08; f.scaleY = 0.94;
+            if (Math.abs(f.x - opp.x) < 112 && Math.abs(f.y - opp.y) < 96) applyDmg(f, opp, 40, 5.5, 12);
+            sfx('click');
+        } else if (type === 'k') {
+            f.st = 'atk'; f.stT = 16; f.cd = 22; f.canCancel = false;
+            f.scaleX = 1.14; f.scaleY = 0.9;
+            const isSweep = f.crouch;
+            if (isSweep) spawnSparks(f.x + f.face * 48, f.y - 8, f.sk.accent, 8);
+            if (Math.abs(f.x - opp.x) < (isSweep ? 142 : 140) && Math.abs(f.y - opp.y) < 100) {
+                applyDmg(f, opp, isSweep ? 72 : 80, isSweep ? 13 : 11.5, 16, isSweep ? -9.5 : 0);
+            }
+            sfx('click');
+        } else if (type === 'u') {
+            f.st = 'atk'; f.stT = 16; f.cd = 30; f.canCancel = false;
+            f.energy = Math.min(300, f.energy + 12);
+            if (f.id === 'gemini') {
+                projs.push({ kind: 'star', x: f.x + f.face * 45, y: f.y - 102, vx: f.face * 11.5, vy: 0, dmg: 42, col: f.sk.accent, isP1: f.isP1, r: 14, life: 95 });
+                projs.push({ kind: 'star', x: f.x + f.face * 36, y: f.y - 52, vx: f.face * 10.5, vy: 0, dmg: 42, col: f.sk.hair2, isP1: f.isP1, r: 14, life: 95 });
+            } else if (f.id === 'dragon') {
+                projs.push({ kind: 'shield', x: f.x + f.face * 55, y: f.y - 74, vx: f.face * 5.8, vy: 0, dmg: 76, col: f.sk.weapon, isP1: f.isP1, r: 28, life: 130 });
+            } else if (f.id === 'deepseek') {
+                projs.push({ kind: 'wave', x: f.x + f.face * 50, y: f.y - 36, vx: f.face * 7.5, vy: 0, accel: f.face * 0.28, dmg: 74, col: f.sk.weapon, isP1: f.isP1, r: 22, life: 110, kb: 16 });
+            } else if (f.id === 'grok') {
+                for (let k = 0; k < 4; k++) ghosts.push({ fid: f.id, sk: f.sk, x: f.x + f.face * k * 45, y: f.y, face: f.face, life: 12 });
+                f.x = Math.max(85, Math.min(1195, f.x + f.face * 195));
+                effects.push({ type: 'xcut', x: f.x, y: f.y - 72, col: f.sk.accent, life: 18, maxLife: 18 });
+                if (Math.abs(f.x - opp.x) < 145 && Math.abs(f.y - opp.y) < 110) applyDmg(f, opp, 92, 13.5, 18);
+            } else if (f.id === 'claude') {
+                [-1.8, 0, 1.8].forEach(vy => projs.push({ kind: 'scroll', x: f.x + f.face * 45, y: f.y - 76, vx: f.face * 11, vy, dmg: 32, col: f.sk.accent, isP1: f.isP1, r: 12, life: 95 }));
+            } else if (f.id === 'kimi') {
+                projs.push({ kind: 'moon', x: f.x + f.face * 48, y: f.y - 74, vx: f.face * 14, vy: 0, owner: f, returning: false, hitCd: 0, dmg: 46, col: f.sk.weapon, isP1: f.isP1, r: 18, life: 120 });
+            } else if (f.id === 'zai') {
+                f.droneT = 28; f.droneShots = 2;
+                projs.push({ kind: 'laser', x: f.x + f.face * 54, y: f.y - 98, vx: f.face * 19, vy: 0, dmg: 38, col: f.sk.accent, isP1: f.isP1, r: 10, life: 70 });
+            } else if (f.id === 'qinghua') {
+                [-11.5, -8.5, -6].forEach((vy, idx) => projs.push({ kind: 'petal', x: f.x + f.face * (35 + idx * 12), y: f.y - 82, vx: f.face * (6.5 + idx * 1.4), vy, grav: 0.42, dmg: 36, col: f.sk.accent, isP1: f.isP1, r: 13, life: 95 }));
+            }
+            sfx('click');
+        } else if (type === 'i') {
+            if (f.energy < 100) return toast('能量不足 1 格！');
+            f.energy -= 100; f.st = 'super'; f.stT = 28; f.cd = 40; f.canCancel = false;
+            if (f.isP1) { save.supers = (save.supers || 0) + 1; persist(); }
+            superFlash = 34; superText = `${f.def.name} · ${f.def.superName}`;
+            sfx('super'); shake = 15;
+            if (f.id === 'gemini') {
+                effects.push({ type: 'beam', x: opp.x - 55, y: 0, w: 60, h: GROUND_Y, col: f.sk.accent, life: 26, maxLife: 26 });
+                effects.push({ type: 'beam', x: opp.x + 55, y: 0, w: 60, h: GROUND_Y, col: f.sk.hair2, life: 26, maxLife: 26 });
+                f.hp = Math.min(1000, f.hp + 95);
+                if (Math.abs(f.x - opp.x) < 720) applyDmg(f, opp, 190, 14, 0, -10);
+            } else if (f.id === 'dragon') {
+                const bx = f.face > 0 ? f.x + 40 : 0, bw = f.face > 0 ? 1280 - bx : f.x - 40;
+                effects.push({ type: 'hbeam', x: bx, y: f.y - 108, w: bw, h: 68, col: f.sk.weapon, life: 28, maxLife: 28 });
+                if (Math.sign(opp.x - f.x) === f.face || Math.abs(opp.x - f.x) < 120) applyDmg(f, opp, 210, 20, 0, -8);
+            } else if (f.id === 'deepseek') {
+                effects.push({ type: 'beam', x: opp.x, y: 0, w: 120, h: GROUND_Y, col: f.sk.weapon, life: 30, maxLife: 30 });
+                applyDmg(f, opp, 195, 8, 0, -18);
+            } else if (f.id === 'grok') {
+                effects.push({ type: 'xcut', x: opp.x, y: opp.y - 72, col: '#ef4444', life: 28, maxLife: 28, big: true });
+                effects.push({ type: 'beam', x: opp.x, y: 0, w: 72, h: GROUND_Y, col: f.sk.accent, life: 22, maxLife: 22 });
+                applyDmg(f, opp, 220, 18, 0, -9);
+            } else if (f.id === 'claude') {
+                f.shieldT = 180; f.hp = Math.min(1000, f.hp + 130);
+                addRing(f.x, f.y - 72, '#fde047', 260);
+                if (Math.abs(f.x - opp.x) < 360) applyDmg(f, opp, 165, 22, 0);
+            } else if (f.id === 'kimi') {
+                opp.slowT = 120;
+                effects.push({ type: 'moon', x: opp.x, y: opp.y - 120, r: 96, col: '#e0f2fe', life: 30, maxLife: 30 });
+                applyDmg(f, opp, 190, 12, 0, -7);
+            } else if (f.id === 'zai') {
+                for (let gx = 160; gx <= 1120; gx += 240) effects.push({ type: 'beam', x: gx, y: 0, w: 28, h: GROUND_Y, col: f.sk.accent, life: 26, maxLife: 26 });
+                applyDmg(f, opp, 200, 14, 0, -8);
+            } else if (f.id === 'qinghua') {
+                addRing(f.x, f.y - 72, f.sk.accent, 220);
+                effects.push({ type: 'beam', x: f.x, y: f.y - 260, w: 220, h: 260, col: f.sk.weapon, life: 28, maxLife: 28 });
+                if (Math.abs(f.x - opp.x) < 300) applyDmg(f, opp, 195, 16, 0, -14);
+            }
+        }
+    }
+
+    function hpColor(pct) {
+        if (pct > 50) return '#22c55e';
+        if (pct > 25) return '#f59e0b';
+        return '#ef4444';
+    }
+
+    function syncHud() {
+        if (!p1 || !p2) return;
+        setText('hud-p1-name', p1.def.name); setText('hud-p2-name', p2.def.name);
+        setText('hud-p1-wins', '●'.repeat(p1Wins) + '○'.repeat(Math.max(0, 2 - p1Wins)));
+        setText('hud-p2-wins', '●'.repeat(p2Wins) + '○'.repeat(Math.max(0, 2 - p2Wins)));
+        setText('hud-timer', String(timer).padStart(2, '0'));
+        const setHp = (id, pct) => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            const p = Math.max(0, Math.min(100, pct));
+            el.style.width = `${p}%`;
+            el.style.background = hpColor(p);
+        };
+        const setW = (id, pct) => { const el = document.getElementById(id); if (el) el.style.width = `${Math.max(0, Math.min(100, pct))}%`; };
+        setHp('hud-p1-hp', (p1.hp / p1.maxHp) * 100);
+        setHp('hud-p2-hp', (p2.hp / p2.maxHp) * 100);
+        for (let i = 0; i < 3; i++) {
+            setW(`hud-p1-e${i}`, Math.max(0, Math.min(100, p1.energy - i * 100)));
+            setW(`hud-p2-e${i}`, Math.max(0, Math.min(100, p2.energy - i * 100)));
+        }
+    }
+
+    function finishMatch() {
+        battleState = 'end';
+        const win = p1Wins >= 2;
+        save.matches = (save.matches || 0) + 1;
+        if (win) {
+            save.wins = (save.wins || 0) + 1;
+            save.streak = (save.streak || 0) + 1;
+            save.bestStreak = Math.max(save.bestStreak || 0, save.streak);
+            save.coins += mode === 'ranked' ? 300 : 150;
+            if (mode === 'ranked') save.rankPoints += 50;
+        } else {
+            save.losses = (save.losses || 0) + 1;
+            save.streak = 0;
+            save.coins += 80;
+            if (mode === 'ranked') save.rankPoints = Math.max(0, save.rankPoints - 25);
+        }
+        persist(); syncTop();
+        setText('ov-title', win ? '🏆 胜利！K.O.' : '💥 惜败！再来一局');
+        setText('ov-sub', mode === 'ranked' ? (win ? '排位 +50 · 奖励 +300💎' : '排位 -25 · 鼓励 +80💎') : (win ? '奖励 +150💎' : '鼓励 +80💎'));
+        document.getElementById('btn-ov-resume')?.classList.add('hidden');
+        openModal('modal-overlay');
+    }
+
+    function updateBattle(dtScale = 1) {
+        if (paused || !p1 || !p2 || battleState === 'idle' || battleState === 'end') return;
+        if (hitstop > 0) { hitstop--; return; }
+        if (shake > 0) shake *= 0.82;
+        if (superFlash > 0) superFlash--;
+
+        if (battleState === 'intro') {
+            introT--;
+            p1.x += (340 - p1.x) * 0.14;
+            p2.x += (940 - p2.x) * 0.14;
+            if (introT % 4 === 0 && introT > 35) {
+                ghosts.push({ fid: p1.id, sk: p1.sk, x: p1.x, y: p1.y, face: p1.face, life: 8 });
+                ghosts.push({ fid: p2.id, sk: p2.sk, x: p2.x, y: p2.y, face: p2.face, life: 8 });
+            }
+            if (introT <= 0) {
+                p1.x = 340; p2.x = 940;
+                battleState = 'fight';
+            }
+            return;
+        }
+
+        secAcc += dtScale;
+        if (secAcc >= 60) { secAcc = 0; timer = Math.max(0, timer - 1); }
+
+        const p1Spd = (p1.slowT > 0 ? 3.8 : 7.0) * dtScale;
+        const p1Left = keys['KeyA'] || joy.x < -0.3;
+        const p1Right = keys['KeyD'] || joy.x > 0.3;
+        const p1Up = keys['KeyW'] || joy.y < -0.45;
+        p1.crouch = (keys['KeyS'] || joy.y > 0.45) && p1.y >= GROUND_Y;
+        if (p1.st !== 'hit') {
+            p1.vx = p1.crouch ? 0 : (p1Right ? p1Spd : p1Left ? -p1Spd : 0);
+            if (p1Up && p1.y >= GROUND_Y) { p1.vy = -17.8; p1.scaleX = 0.88; p1.scaleY = 1.16; }
+        }
+        if (keys['KeyJ']) { doAttack(p1, p2, 'j'); keys['KeyJ'] = false; }
+        if (keys['KeyK']) { doAttack(p1, p2, 'k'); keys['KeyK'] = false; }
+        if (keys['KeyU']) { doAttack(p1, p2, 'u'); keys['KeyU'] = false; }
+        if (keys['KeyI']) { doAttack(p1, p2, 'i'); keys['KeyI'] = false; }
+
+        if (vs2P && mode !== 'ranked') {
+            const p2Spd = (p2.slowT > 0 ? 3.8 : 7.0) * dtScale;
+            p2.crouch = keys['ArrowDown'] && p2.y >= GROUND_Y;
+            if (p2.st !== 'hit') {
+                p2.vx = p2.crouch ? 0 : (keys['ArrowRight'] ? p2Spd : keys['ArrowLeft'] ? -p2Spd : 0);
+                if (keys['ArrowUp'] && p2.y >= GROUND_Y) { p2.vy = -17.8; p2.scaleX = 0.88; p2.scaleY = 1.16; }
+            }
+            if (keys['Numpad1'] || keys['Comma']) { doAttack(p2, p1, 'j'); keys['Numpad1'] = keys['Comma'] = false; }
+            if (keys['Numpad2'] || keys['Period']) { doAttack(p2, p1, 'k'); keys['Numpad2'] = keys['Period'] = false; }
+            if (keys['Numpad3'] || keys['Slash']) { doAttack(p2, p1, 'u'); keys['Numpad3'] = keys['Slash'] = false; }
+            if (keys['Numpad0'] || keys['Semicolon'] || keys['Quote']) { doAttack(p2, p1, 'i'); keys['Numpad0'] = keys['Semicolon'] = keys['Quote'] = false; }
+        } else if (p2.st !== 'hit') {
+            const dist = p1.x - p2.x, aiSpd = (p2.slowT > 0 ? 2.4 : 4.6) * dtScale;
+            if (Math.abs(dist) > 130) p2.vx = Math.sign(dist) * aiSpd;
+            else {
+                p2.vx = 0;
+                if (Math.random() < 0.045) doAttack(p2, p1, Math.random() < 0.55 ? 'j' : 'k');
+            }
+            if (Math.abs(dist) > 210 && Math.random() < 0.018) doAttack(p2, p1, 'u');
+            if (p2.energy >= 100 && Math.random() < 0.008) doAttack(p2, p1, 'i');
+        }
+
+        [p1, p2].forEach(f => {
+            const prevY = f.y;
+            f.x = Math.max(70, Math.min(1210, f.x + f.vx));
+            f.vy += 0.95 * dtScale; f.y += f.vy * dtScale;
+            if (f.y >= GROUND_Y) {
+                if (prevY < GROUND_Y - 2) { f.scaleX = 1.15; f.scaleY = 0.85; }
+                f.y = GROUND_Y; f.vy = 0;
+            }
+            f.scaleX += (1 - f.scaleX) * 0.18;
+            f.scaleY += (1 - f.scaleY) * 0.18;
+            if (f.cd > 0) f.cd--;
+            if (f.slowT > 0) f.slowT--;
+            if (f.shieldT > 0) f.shieldT--;
+            if (f.comboT > 0) { f.comboT--; if (f.comboT <= 0) f.combo = 0; }
+            if (f.droneT > 0) {
+                f.droneT--;
+                if (f.droneT === 12 && f.droneShots > 1) {
+                    f.droneShots--;
+                    projs.push({ kind: 'laser', x: f.x + f.face * 54, y: f.y - 72, vx: f.face * 19, vy: 0, dmg: 38, col: f.sk.accent, isP1: f.isP1, r: 10, life: 70 });
+                }
+            }
+            if (f.stT > 0) { f.stT--; if (f.stT <= 0) { f.st = 'idle'; f.canCancel = false; } }
+            if (Math.abs(f.vx) > 5.2 || f.st === 'super') ghosts.push({ fid: f.id, sk: f.sk, x: f.x, y: f.y, face: f.face, life: 8 });
+        });
+        p1.face = p2.x >= p1.x ? 1 : -1;
+        p2.face = p1.x >= p2.x ? 1 : -1;
+
+        for (let i = projs.length - 1; i >= 0; i--) {
+            const pr = projs[i];
+            pr.life--;
+            if (pr.accel) pr.vx += pr.accel;
+            if (pr.grav) pr.vy += pr.grav;
+            if (pr.kind === 'moon' && pr.owner) {
+                if (!pr.returning && pr.life < 68) pr.returning = true;
+                if (pr.returning) {
+                    pr.vx += Math.sign(pr.owner.x - pr.x) * 1.4;
+                    pr.vx = Math.max(-16, Math.min(16, pr.vx));
+                }
+                if (pr.hitCd > 0) pr.hitCd--;
+            }
+            pr.x += pr.vx * dtScale; pr.y += pr.vy * dtScale;
+
+            if (pr.kind === 'shield') {
+                for (let j = projs.length - 1; j >= 0; j--) {
+                    if (i === j) continue;
+                    const o = projs[j];
+                    if (o && o.isP1 !== pr.isP1 && Math.hypot(o.x - pr.x, o.y - pr.y) < pr.r + o.r + 12) {
+                        spawnSparks(o.x, o.y, pr.col, 8);
+                        projs.splice(j, 1);
+                        if (j < i) i--;
+                    }
+                }
+            }
+
+            const target = pr.isP1 ? p2 : p1, att = pr.isP1 ? p1 : p2;
+            const hitY = target.crouch ? target.y - 40 : target.y - 72;
+            if (Math.abs(pr.x - target.x) < pr.r + 28 && Math.abs(pr.y - hitY) < (target.crouch ? 38 : 66) && (!pr.hitCd || pr.hitCd <= 0)) {
+                applyDmg(att, target, pr.dmg, pr.kb || 9, 6);
+                if (pr.kind === 'moon') { pr.hitCd = 18; }
+                else { projs.splice(i, 1); continue; }
+            }
+            if (pr.life <= 0 || pr.x < -80 || pr.x > 1360 || pr.y > 760) projs.splice(i, 1);
+        }
+        parts.forEach(p => { p.x += p.vx; p.y += p.vy; p.life--; });
+        parts = parts.filter(p => p.life > 0);
+        ghosts.forEach(g => g.life--);
+        ghosts = ghosts.filter(g => g.life > 0);
+        effects.forEach(e => { e.life--; if (e.type === 'ring') e.r += (e.maxR - e.r) * 0.22; });
+        effects = effects.filter(e => e.life > 0);
+        popups.forEach(pp => { pp.y += pp.vy; pp.vy *= 0.94; pp.life--; });
+        popups = popups.filter(pp => pp.life > 0);
+
+        if (p1.hp <= 0 || p2.hp <= 0 || timer <= 0) {
+            if (p1.hp >= p2.hp) p1Wins++; else p2Wins++;
+            if (p1Wins >= 2 || p2Wins >= 2) finishMatch();
+            else { roundNo++; startRound(); }
+        }
+        syncHud();
+    }
+
+    function renderBattle(t) {
+        if (!ctx || !bCan) return;
+        const r = bCan.getBoundingClientRect();
+        ctx.save();
+        ctx.clearRect(0, 0, r.width, r.height);
+        const sx = (Math.random() - 0.5) * shake, sy = (Math.random() - 0.5) * shake;
+        ctx.translate(bOffX + sx, bOffY + sy);
+        ctx.scale(bScale, bScale);
+        drawStage(t);
+
+        if (superFlash > 0) {
+            const caster = (p1 && p1.st === 'super') ? p1 : (p2 && p2.st === 'super') ? p2 : null;
+            const cx = caster ? caster.x : 640, cy = caster ? caster.y - 85 : 360;
+            const fCol = caster ? caster.sk.accent : '#fde047';
+            ctx.fillStyle = 'rgba(0,0,0,0.6)'; ctx.fillRect(0, 0, 1280, 720);
+            ctx.save(); ctx.strokeStyle = fCol; ctx.lineWidth = 3;
+            for (let i = 0; i < 20; i++) {
+                const ang = (i * Math.PI * 2) / 20 + t * 0.6;
+                const r1 = 80 + (i % 3) * 35, r2 = 820;
+                ctx.globalAlpha = 0.45 + (i % 2) * 0.25;
+                ctx.beginPath(); ctx.moveTo(cx + Math.cos(ang) * r1, cy + Math.sin(ang) * r1);
+                ctx.lineTo(cx + Math.cos(ang) * r2, cy + Math.sin(ang) * r2); ctx.stroke();
+            }
+            ctx.globalAlpha = Math.min(0.65, superFlash / 34);
+            ctx.fillStyle = fCol; ctx.beginPath(); ctx.arc(cx, cy, 120 - superFlash * 1.6, 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
+            ctx.fillStyle = '#fde047'; ctx.font = '900 46px sans-serif'; ctx.textAlign = 'center';
+            ctx.strokeStyle = '#090420'; ctx.lineWidth = 6; ctx.strokeText(superText, 640, 210);
+            ctx.fillText(superText, 640, 210);
+        }
+
+        ghosts.forEach(g => {
+            ctx.save(); ctx.globalAlpha = g.life * 0.04;
+            drawFighter(ctx, g.fid, g.sk, g.x, g.y, 1.32, g.face, t, 'idle', false, false, '');
+            ctx.restore();
+        });
+        if (p1) drawFighter(ctx, p1.id, p1.sk, p1.x, p1.y, 1.32 * p1.scaleY, p1.face, t, p1.st, p1.crouch, false, p1.atkType);
+        if (p2) drawFighter(ctx, p2.id, p2.sk, p2.x, p2.y, 1.32 * p2.scaleY, p2.face, t, p2.st, p2.crouch, false, p2.atkType);
+
+        effects.forEach(e => {
+            const al = Math.max(0, e.life / e.maxLife);
+            ctx.save(); ctx.globalAlpha = al;
+            if (e.type === 'ring') {
+                ctx.strokeStyle = e.col; ctx.lineWidth = 5;
+                ctx.beginPath(); ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2); ctx.stroke();
+            } else if (e.type === 'cross') {
+                ctx.fillStyle = e.col; star4(ctx, e.x, e.y, e.r * (1.2 - al * 0.4));
+                ctx.fillStyle = '#ffffff'; star4(ctx, e.x, e.y, e.r * 0.55);
+            } else if (e.type === 'beam') {
+                ctx.fillStyle = e.col; ctx.fillRect(e.x - e.w / 2, e.y, e.w, e.h);
+                ctx.fillStyle = '#fff'; ctx.fillRect(e.x - e.w / 4, e.y, e.w / 2, e.h);
+            } else if (e.type === 'hbeam') {
+                ctx.fillStyle = e.col; ctx.fillRect(e.x, e.y, e.w, e.h);
+                ctx.fillStyle = '#fff'; ctx.fillRect(e.x, e.y + e.h * 0.28, e.w, e.h * 0.44);
+            } else if (e.type === 'xcut') {
+                const sz = e.big ? 160 : 75;
+                ctx.strokeStyle = e.col; ctx.lineWidth = e.big ? 16 : 9;
+                ctx.beginPath(); ctx.moveTo(e.x - sz, e.y - sz); ctx.lineTo(e.x + sz, e.y + sz);
+                ctx.moveTo(e.x + sz, e.y - sz); ctx.lineTo(e.x - sz, e.y + sz); ctx.stroke();
+            } else if (e.type === 'moon') {
+                ctx.fillStyle = e.col; ctx.beginPath(); ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2); ctx.fill();
+            }
+            ctx.restore();
+        });
+
+        projs.forEach(pr => {
+            ctx.save();
+            ctx.fillStyle = pr.col;
+            if (pr.kind === 'shield') {
+                ctx.strokeStyle = pr.col; ctx.lineWidth = 6;
+                ctx.beginPath(); ctx.arc(pr.x, pr.y, pr.r, 0, Math.PI * 2); ctx.stroke();
+                ctx.globalAlpha = 0.25; ctx.fill();
+            } else if (pr.kind === 'laser') {
+                ctx.fillRect(pr.x - 28, pr.y - 5, 56, 10);
+                ctx.fillStyle = '#fff'; ctx.fillRect(pr.x - 20, pr.y - 2, 40, 4);
+            } else if (pr.kind === 'moon') {
+                ctx.strokeStyle = pr.col; ctx.lineWidth = 8;
+                ctx.beginPath(); ctx.arc(pr.x, pr.y, pr.r, -Math.PI * 0.6, Math.PI * 0.6); ctx.stroke();
+            } else {
+                ctx.beginPath(); ctx.arc(pr.x, pr.y, pr.r, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = '#fff'; star4(ctx, pr.x, pr.y, pr.r * 0.7);
+            }
+            ctx.restore();
+        });
+
+        parts.forEach(p => {
+            ctx.globalAlpha = p.life / 22; ctx.fillStyle = p.col;
+            ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+            ctx.globalAlpha = 1;
+        });
+
+        popups.forEach(pp => {
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, pp.life / pp.maxLife);
+            ctx.font = `900 ${pp.size}px sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.strokeStyle = '#090420';
+            ctx.lineWidth = 4;
+            ctx.strokeText(pp.txt, pp.x, pp.y);
+            ctx.fillStyle = pp.col;
+            ctx.fillText(pp.txt, pp.x, pp.y);
+            ctx.restore();
+        });
+
+        if (p1 && p1.combo >= 2) {
+            ctx.fillStyle = '#38bdf8'; ctx.font = '900 32px sans-serif'; ctx.textAlign = 'left';
+            ctx.fillText(`${p1.combo} COMBO!`, 60, 175);
+        }
+        if (p2 && p2.combo >= 2) {
+            ctx.fillStyle = '#f43f5e'; ctx.font = '900 32px sans-serif'; ctx.textAlign = 'right';
+            ctx.fillText(`${p2.combo} COMBO!`, 1220, 175);
+        }
+
+        if (battleState === 'intro') {
+            ctx.fillStyle = '#fde047'; ctx.font = '900 66px sans-serif'; ctx.textAlign = 'center';
+            const txt = introT > 45 ? `ROUND ${roundNo}` : introT > 18 ? 'READY...' : 'FIGHT!';
+            ctx.fillText(txt, 640, 320);
+        }
+        ctx.restore();
+    }
+
+    /* ==================== 单一主循环 ==================== */
+    let tick = 0;
+    function loop(now) {
+        if (!lastLoopTime) lastLoopTime = now || 0;
+        const dt = Math.min(((now || 0) - lastLoopTime) / 1000, 0.05);
+        lastLoopTime = now || 0;
+        const dtScale = dt > 0 ? Math.min(dt * 60, 1.5) : 1;
+
+        tick += 0.04;
+        if (view !== 'battle') drawAuroraBg(tick);
+        if (view === 'lobby' && lCan && lCtx) {
+            const r = lCan.getBoundingClientRect();
+            if (r.width > 20 && r.height > 20) {
+                lCtx.clearRect(0, 0, r.width, r.height);
+                const f = getFDef(save.kanbanId), sk = getSkin(f.id);
+                const sc = Math.min(r.width / 190, r.height / 215);
+                drawFighter(lCtx, f.id, sk, r.width / 2, r.height * 0.89, sc, 1, tick, 'idle', false, true, '');
+            }
+        }
+        if (view === 'battle') { updateBattle(dtScale); renderBattle(tick); }
+        requestAnimationFrame(loop);
+    }
+
+    /* ==================== 摇杆绑定 ==================== */
+    function bindJoystick() {
+        const base = document.getElementById('joystick'), knob = document.getElementById('joy-knob');
+        if (!base || !knob) return;
+        let pid = null;
+        const move = (cx, cy) => {
+            const r = base.getBoundingClientRect();
+            const dx = cx - (r.left + r.width / 2), dy = cy - (r.top + r.height / 2);
+            const max = r.width * 0.36, d = Math.hypot(dx, dy);
+            const c = d > max ? max / d : 1;
+            const fx = dx * c, fy = dy * c;
+            joy.x = fx / max; joy.y = fy / max;
+            knob.style.transform = `translate(calc(-50% + ${fx}px), calc(-50% + ${fy}px))`;
+        };
+        const reset = () => {
+            pid = null; joy.x = 0; joy.y = 0; joy.active = false;
+            knob.style.transform = 'translate(-50%, -50%)';
+        };
+        base.addEventListener('pointerdown', e => { pid = e.pointerId; try { base.setPointerCapture(pid); } catch {} move(e.clientX, e.clientY); });
+        base.addEventListener('pointermove', e => { if (e.pointerId === pid) move(e.clientX, e.clientY); });
+        base.addEventListener('pointerup', e => { if (e.pointerId === pid) reset(); });
+        base.addEventListener('pointercancel', reset);
+    }
+
+    /* ==================== 安全初始化 ==================== */
+    function init() {
+        try {
+            loadSave();
+            window.addEventListener('resize', () => { resizeBg(); resizeLobby(); resizeBattle(); });
+            window.addEventListener('keydown', e => {
+                if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) e.preventDefault();
+                keys[e.code] = true;
+                if (e.code === 'Escape') {
+                    ['modal-kanban', 'modal-save', 'modal-gacha-res', 'modal-reset', 'modal-stats'].forEach(closeModal);
+                }
+            });
+            window.addEventListener('keyup', e => { keys[e.code] = false; });
+
+            document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => closeModal(b.dataset.close)));
+            document.querySelectorAll('[data-act]').forEach(b => {
+                b.addEventListener('pointerdown', e => { e.preventDefault(); if (p1 && p2) doAttack(p1, p2, b.dataset.act); });
+            });
+            bindJoystick();
+
+            on('lobby-canvas-wrap', 'click', showBubble);
+            on('btn-fs', 'click', () => {
+                if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+                else document.exitFullscreen?.().catch(() => {});
+            });
+            on('btn-mute', 'click', () => { save.muted = !save.muted; persist(); syncTop(); });
+            on('btn-save-open', 'click', () => openModal('modal-save'));
+            on('btn-open-kanban', 'click', () => { renderKanbanModal(); openModal('modal-kanban'); });
+
+            on('btn-menu-ranked', 'click', () => { mode = 'ranked'; showView('select'); });
+            on('btn-menu-versus', 'click', () => { mode = 'versus'; showView('select'); });
+            on('btn-menu-gacha', 'click', () => showView('gacha'));
+            on('btn-menu-skins', 'click', () => showView('skins'));
+            on('btn-goto-skins-sm', 'click', () => showView('skins'));
+            on('btn-menu-events', 'click', () => showView('events'));
+            on('btn-menu-stats', 'click', () => { renderStats(); openModal('modal-stats'); });
+
+            on('btn-sel-back', 'click', () => showView('lobby'));
+            on('btn-skins-back', 'click', () => showView('lobby'));
+            on('btn-events-back', 'click', () => showView('lobby'));
+            on('btn-gacha-back', 'click', () => showView('lobby'));
+
+            on('btn-vs-ai', 'click', () => { vs2P = false; renderSelect(); });
+            on('btn-vs-2p', 'click', () => { vs2P = true; renderSelect(); });
+            on('slot-p1', 'click', () => { selectSlot = 'p1'; });
+            on('slot-p2', 'click', () => { if (vs2P && mode !== 'ranked') selectSlot = 'p2'; });
+            document.querySelectorAll('.stage-btn').forEach(b => b.addEventListener('click', () => { stage = b.dataset.stage; sfx('click'); renderSelect(); }));
+            on('btn-start-battle', 'click', startMatch);
+
+            on('btn-pull-1', 'click', () => doGachaPull(1));
+            on('btn-pull-10', 'click', () => doGachaPull(10));
+
+            on('btn-claim-xmas', 'click', () => {
+                if (save.claimedXmas) return;
+                save.claimedXmas = true; save.coins += 1500; save.owned['gemini_xmas'] = true; save.eq['gemini'] = 'gemini_xmas';
+                persist(); syncTop(); renderEvents(); sfx('super'); toast('🎄 已领取圣诞限定皮 + 1500💎');
+            });
+            on('btn-redeem', 'click', () => {
+                const inp = document.getElementById('redeem-input');
+                const code = (inp?.value || '').trim().toUpperCase();
+                if (!code) return toast('请输入兑换码');
+                if (save.redeemed.includes(code)) return toast('该兑换码已领取过！');
+                const reward = REDEEM_CODES[code];
+                if (!reward) return toast('无效的兑换码！');
+                save.redeemed.push(code);
+                save.coins += reward.coins || 0;
+                if (reward.skin) save.owned[reward.skin] = true;
+                persist(); syncTop(); if (inp) inp.value = ''; sfx('super'); toast(`🎁 兑换成功：${reward.msg}`);
+            });
+
+            on('btn-pause', 'click', () => {
+                paused = true;
+                setText('ov-title', '游戏暂停'); setText('ov-sub', '休息一下，随时继续战斗');
+                document.getElementById('btn-ov-resume')?.classList.remove('hidden');
+                openModal('modal-overlay');
+            });
+            on('btn-ov-resume', 'click', () => { paused = false; closeModal('modal-overlay'); });
+            on('btn-ov-rematch', 'click', () => { closeModal('modal-overlay'); startMatch(); });
+            on('btn-ov-lobby', 'click', () => { closeModal('modal-overlay'); showView('lobby'); });
+
+            on('btn-save-export', 'click', () => {
+                const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(save))));
+                const box = document.getElementById('save-code-box');
+                if (box) { box.value = b64; box.select(); try { document.execCommand('copy'); } catch {} }
+                toast('存档码已生成并复制！');
+            });
+            on('btn-save-import', 'click', () => {
+                const box = document.getElementById('save-code-box');
+                try {
+                    const txt = (box?.value || '').trim();
+                    if (!txt) return toast('请先粘贴存档码');
+                    const parsed = JSON.parse(decodeURIComponent(escape(atob(txt))));
+                    save = migrateSave(parsed);
+                    persist(); syncTop(); renderLobby(); closeModal('modal-save');
+                    toast('✅ 存档导入成功（旧版皮肤已自动迁移）！');
+                } catch (e) { toast('存档码格式无效！'); }
+            });
+            on('btn-save-reset-ask', 'click', () => openModal('modal-reset'));
+            on('btn-reset-confirm', 'click', () => {
+                save = defaultSave(); persist(); syncTop(); renderLobby();
+                closeModal('modal-reset'); closeModal('modal-save'); toast('存档已重置！');
+            });
+
+            renderLobby(); syncTop(); resizeBg(); resizeLobby();
+            requestAnimationFrame(loop);
+        } catch (err) {
+            console.error('Init error:', err);
+        }
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
+})();
+</script>
+</body>
+</html>
