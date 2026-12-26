@@ -165,6 +165,7 @@
             <div class="min-w-0 leading-tight">
                 <div class="flex items-center gap-1.5">
                     <span class="text-xs font-black text-amber-200 truncate">Gemini (3222区)</span>
+                    <span id="top-title" class="hidden text-[9px] font-black px-1.5 py-0.5 rounded-full bg-purple-900/90 border border-purple-400/60 text-purple-200 whitespace-nowrap">弑神者</span>
                     <span id="top-rank" class="text-[10px] font-black px-1.5 py-0.5 rounded-full bg-amber-900/80 border border-amber-400/50 text-amber-200 whitespace-nowrap">青铜 1000</span>
                 </div>
             </div>
@@ -196,7 +197,10 @@
                     </div>
                     <div class="flex items-center justify-between gap-1.5 pt-2 border-t border-amber-500/25 shrink-0">
                         <div class="min-w-0 leading-tight">
-                            <div id="lobby-name" class="text-xs font-black text-yellow-200 truncate">Gemini 娘</div>
+                            <div class="flex items-center gap-1.5">
+                                <span id="lobby-name" class="text-xs font-black text-yellow-200 truncate">Gemini 娘</span>
+                                <span class="text-[8px] font-black px-1 py-0.2 rounded bg-purple-950/90 border border-purple-400/50 text-purple-200 shrink-0">v1.3 · Boss Edition</span>
+                            </div>
                             <div id="lobby-skin" class="text-[9px] text-amber-200/80 truncate">经典原皮</div>
                         </div>
                         <div class="flex items-center gap-1.5 shrink-0">
@@ -206,39 +210,47 @@
                     </div>
                 </div>
 
-                <!-- 右侧 58% 标题 + 2x2 街机菜单 + 底部栏 -->
-                <div class="w-[58%] min-w-0 flex flex-col justify-between gap-2.5">
+                <!-- 右侧 58% 标题 + 2x2 街机菜单 + 限时魔王 + 底部栏 -->
+                <div class="w-[58%] min-w-0 flex flex-col justify-between gap-2">
                     <div class="panel rounded-2xl px-3 py-2 text-center shrink-0">
                         <div class="text-lg sm:text-2xl font-black italic tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-yellow-200 via-amber-400 to-rose-400 arcade-shadow leading-tight">
                             THE KING OF AI 97
                         </div>
-                        <div class="text-[10px] sm:text-xs font-bold text-amber-200/85">🎄 圣诞星穹祭 · 祈愿UP × 24套变色皮肤 × 3张动态地图</div>
+                        <div class="text-[10px] sm:text-xs font-bold text-amber-200/85">🎄 圣诞星穹祭 · 祈愿UP × 24套皮肤 × 终焉魔王</div>
                     </div>
 
-                    <div class="flex-1 min-h-0 grid grid-cols-2 gap-2.5">
-                        <button type="button" id="btn-menu-ranked" class="hub-btn rounded-2xl p-2.5 flex flex-col items-center justify-center gap-1 border-amber-400/80 bg-gradient-to-br from-amber-900/80 to-rose-950/85">
+                    <div class="flex-1 min-h-0 grid grid-cols-2 gap-2">
+                        <button type="button" id="btn-menu-ranked" class="hub-btn rounded-2xl p-2 flex flex-col items-center justify-center gap-0.5 border-amber-400/80 bg-gradient-to-br from-amber-900/80 to-rose-950/85">
                             <span class="text-2xl leading-none">🏆</span>
                             <span class="text-sm font-black text-yellow-200">排位赛</span>
                             <span class="text-[9px] text-amber-200/75">冲击超影2402</span>
                         </button>
-                        <button type="button" id="btn-menu-versus" class="hub-btn rounded-2xl p-2.5 flex flex-col items-center justify-center gap-1 border-sky-400/75 bg-gradient-to-br from-sky-900/80 to-indigo-950/85">
+                        <button type="button" id="btn-menu-versus" class="hub-btn rounded-2xl p-2 flex flex-col items-center justify-center gap-0.5 border-sky-400/75 bg-gradient-to-br from-sky-900/80 to-indigo-950/85">
                             <span class="text-2xl leading-none">⚔️</span>
                             <span class="text-sm font-black text-sky-200">自由对战</span>
                             <span class="text-[9px] text-sky-200/75">人机 / 双人同屏</span>
                         </button>
-                        <button type="button" id="btn-menu-skins" class="hub-btn rounded-2xl p-2.5 flex flex-col items-center justify-center gap-1 border-emerald-400/75 bg-gradient-to-br from-emerald-950/85 to-teal-950/85">
+                        <button type="button" id="btn-menu-skins" class="hub-btn rounded-2xl p-2 flex flex-col items-center justify-center gap-0.5 border-emerald-400/75 bg-gradient-to-br from-emerald-950/85 to-teal-950/85">
                             <span class="text-2xl leading-none">🎨</span>
                             <span class="text-sm font-black text-emerald-200">皮肤工坊</span>
                             <span class="text-[9px] text-emerald-200/75">8位斗士 × 24套皮肤</span>
                         </button>
-                        <button type="button" id="btn-menu-gacha" class="hub-btn rounded-2xl p-2.5 flex flex-col items-center justify-center gap-1 border-pink-400/80 bg-gradient-to-br from-fuchsia-900/80 to-amber-900/85">
+                        <button type="button" id="btn-menu-gacha" class="hub-btn rounded-2xl p-2 flex flex-col items-center justify-center gap-0.5 border-pink-400/80 bg-gradient-to-br from-fuchsia-900/80 to-amber-900/85">
                             <span class="text-2xl leading-none">✨</span>
                             <span class="text-sm font-black text-pink-200">祈愿UP池</span>
                             <span class="text-[9px] text-amber-200/75">10/50抽保底限定</span>
                         </button>
                     </div>
 
-                    <div class="flex items-center gap-2.5 shrink-0">
+                    <button type="button" id="btn-menu-boss" class="hub-btn rounded-xl px-3 py-1.5 flex items-center justify-between gap-2 border-purple-400/90 bg-gradient-to-r from-purple-950/90 via-fuchsia-950/85 to-amber-950/85 shrink-0">
+                        <div class="flex items-center gap-1.5 min-w-0">
+                            <span class="text-sm">⚡</span>
+                            <span class="text-xs font-black text-purple-200 truncate">限时魔王 · 终焉 Gemini</span>
+                        </div>
+                        <span class="text-[9px] font-black px-1.5 py-0.5 rounded-full bg-purple-900/90 border border-yellow-300/60 text-yellow-200 whitespace-nowrap">剩余7天 · 赏金5000💎</span>
+                    </button>
+
+                    <div class="flex items-center gap-2 shrink-0">
                         <button type="button" id="btn-menu-events" class="hub-btn flex-1 rounded-xl px-3 py-1.5 flex items-center justify-center gap-1.5 text-xs border-rose-400/75 bg-gradient-to-r from-rose-950/85 to-amber-950/85">
                             <span>🎁</span>
                             <span class="font-black text-rose-200">活动中心</span>
@@ -306,7 +318,7 @@
             <div id="skin-grid" class="flex-1 min-h-0 grid grid-cols-3 gap-2.5 overflow-y-auto no-scroll pb-2"></div>
         </section>
 
-        <!-- View 4: 活动中心（宽敞横屏内边距与卡片间距） -->
+        <!-- View 4: 活动中心 -->
         <section id="view-events" class="view subview-pad relative z-10">
             <div class="flex items-center justify-between shrink-0 gap-2">
                 <h2 class="text-sm font-black text-yellow-200">🎁 圣诞星穹祭 · 活动中心</h2>
@@ -320,6 +332,23 @@
                     </div>
                     <button type="button" id="btn-claim-xmas" class="px-4 py-1.5 rounded-lg text-xs font-black bg-emerald-600 text-white active:scale-95 shrink-0">领取</button>
                 </div>
+
+                <div class="panel rounded-xl p-3.5 flex items-center justify-between gap-3 bg-gradient-to-r from-sky-950/80 to-indigo-950/80 shrink-0">
+                    <div class="space-y-0.5 min-w-0">
+                        <div class="text-xs font-black text-sky-200">💎 每日星光补给站</div>
+                        <div class="text-[10px] text-sky-100/80">每天免费领取 500 星穹币，助力冲击限定 UP 池与魔王讨伐</div>
+                    </div>
+                    <button type="button" id="btn-claim-daily" class="px-4 py-1.5 rounded-lg text-xs font-black bg-sky-600 text-white active:scale-95 shrink-0">领取</button>
+                </div>
+
+                <div class="panel rounded-xl p-3.5 flex flex-col gap-2.5 shrink-0 bg-gradient-to-r from-purple-950/75 to-fuchsia-950/75">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-black text-purple-200">⚡ 魔王讨伐里程碑</span>
+                        <span id="boss-wins-badge" class="text-[10px] font-black text-yellow-200">已击败 0 次</span>
+                    </div>
+                    <div id="boss-milestone-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-2"></div>
+                </div>
+
                 <div class="panel rounded-xl p-3.5 flex flex-col gap-2.5 shrink-0">
                     <div class="text-xs font-black text-amber-200">📅 七日签到礼</div>
                     <div id="checkin-grid" class="grid grid-cols-7 gap-2"></div>
@@ -332,7 +361,7 @@
                     <div id="quest-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
                 </div>
                 <div class="panel rounded-xl p-3.5 flex flex-col gap-2.5 shrink-0">
-                    <div class="text-xs font-black text-amber-200">🔑 兑换码（GEMINI666 / 3222 / NEON2026 / CHRISTMAS）</div>
+                    <div class="text-xs font-black text-amber-200">🔑 兑换码（GEMINI666 / 3222 / NEON2026 / CHRISTMAS / BOSS2026 / GEMINI97）</div>
                     <div class="flex gap-2.5">
                         <input id="redeem-input" type="text" placeholder="输入兑换码..." class="flex-1 bg-black/60 border border-amber-500/40 rounded-lg px-3 py-1.5 text-xs text-amber-100 focus:outline-none focus:border-amber-300">
                         <button type="button" id="btn-redeem" class="px-4 py-1.5 rounded-lg bg-amber-600 text-white text-xs font-black active:scale-95 shrink-0">兑换</button>
@@ -426,7 +455,10 @@
                     <div id="joy-knob" class="joy-knob"></div>
                 </div>
                 <div class="grid grid-cols-2 gap-2 pointer-events-auto">
-                    <button type="button" data-act="u" class="act-btn w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-sky-500 to-indigo-700 border-2 border-sky-200 text-white font-black text-xs sm:text-sm">技</button>
+                    <button type="button" id="btn-act-u" data-act="u" class="act-btn relative w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-sky-500 to-indigo-700 border-2 border-sky-200 text-white font-black text-xs sm:text-sm overflow-hidden">
+                        <span>技</span>
+                        <span id="u-cd-mask" class="hidden absolute inset-0 bg-black/75 flex items-center justify-center text-[11px] font-black text-sky-200">0.0</span>
+                    </button>
                     <button type="button" data-act="i" class="act-btn w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-fuchsia-500 to-amber-500 border-2 border-yellow-200 text-white font-black text-xs sm:text-sm">大</button>
                     <button type="button" data-act="j" class="act-btn w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-emerald-500 to-teal-700 border-2 border-emerald-200 text-white font-black text-xs sm:text-sm">拳</button>
                     <button type="button" data-act="k" class="act-btn w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-rose-500 to-orange-600 border-2 border-rose-200 text-white font-black text-xs sm:text-sm">脚</button>
@@ -615,7 +647,9 @@
         'GEMINI666': { coins: 3000, msg: '+3000 星穹币' },
         '3222':      { coins: 3222, msg: '+3222 星穹币' },
         'NEON2026':  { coins: 5000, skin: 'gemini_neon', msg: '+5000 星穹币 & 赛博霓虹皮肤' },
-        'CHRISTMAS': { coins: 2500, skin: 'gemini_xmas', msg: '+2500 星穹币 & 圣诞雪夜皮肤' }
+        'CHRISTMAS': { coins: 2500, skin: 'gemini_xmas', msg: '+2500 星穹币 & 圣诞雪夜皮肤' },
+        'BOSS2026':  { coins: 2000, msg: '+2000 星穹币（魔王讨伐应援）' },
+        'GEMINI97':  { coins: 1997, msg: '+1997 星穹币（经典街机礼）' }
     };
     const GACHA_BANNERS = [
         { id: 'up_gem_xmas', fid: 'gemini', sid: 'gemini_xmas', title: '圣诞雪夜 · Gemini 娘', rarity: '限定UP', emoji: '🎄', col: '#dc2626', col2: '#fde047', desc: '限定圣诞礼装概率大幅提升，双子星环闪烁冬夜雪光！' },
@@ -629,6 +663,11 @@
         { id: 'q_sup10',  title: '释放 10 次 EX 超必杀', goal: 10, reward: 1200, stat: 'supers' },
         { id: 'q_pull1',  title: '参与 1 次祈愿',        goal: 1,  reward: 500,  stat: 'pulls' },
         { id: 'q_pull10', title: '累计祈愿 10 次',       goal: 10, reward: 1500, stat: 'pulls' }
+    ];
+    const BOSS_MILESTONES = [
+        { id: 'bm_1', goal: 1, reward: 1000, title: '初破终焉' },
+        { id: 'bm_3', goal: 3, reward: 2500, title: '三度弑神' },
+        { id: 'bm_5', goal: 5, reward: 5000, title: '星穹霸主' }
     ];
     const LEGACY_SKIN_MAP = {
         gem_def: 'gemini_def', gem_xms: 'gemini_xmas', gem_cyb: 'gemini_neon',
@@ -649,7 +688,8 @@
             coins: 3000, rankPoints: 1000, matches: 0, wins: 0, losses: 0,
             streak: 0, bestStreak: 0, supers: 0, pulls: 0, pity10: 0, pity50: 0,
             p1Id: 'gemini', p2Id: 'qinghua', kanbanId: 'gemini',
-            owned, eq, checkedDays: [], claimedXmas: false, claimedQuests: [], redeemed: [], muted: false
+            owned, eq, checkedDays: [], claimedXmas: false, claimedQuests: [], redeemed: [], muted: false,
+            bossCleared: false, bossWins: 0, claimedBossMilestones: [], lastDailySupply: ''
         };
     }
 
@@ -663,6 +703,8 @@
         if (!Array.isArray(s.checkedDays)) s.checkedDays = [];
         if (!Array.isArray(s.claimedQuests)) s.claimedQuests = [];
         if (!Array.isArray(s.redeemed)) s.redeemed = [];
+        if (!Array.isArray(s.claimedBossMilestones)) s.claimedBossMilestones = [];
+        if (typeof s.bossWins !== 'number') s.bossWins = s.bossCleared ? 1 : 0;
         if (raw?.ownedSkins && typeof raw.ownedSkins === 'object') {
             Object.keys(raw.ownedSkins).forEach(k => {
                 if (raw.ownedSkins[k]) s.owned[LEGACY_SKIN_MAP[k] || k] = true;
@@ -698,6 +740,10 @@
         let r = RANKS[0].name;
         for (const item of RANKS) if (pts >= item.min) r = item.name;
         return r;
+    }
+    function todayStr() {
+        const d = new Date();
+        return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
     }
 
     /* ==================== 通用 UI 辅助 ==================== */
@@ -760,6 +806,8 @@
         setText('top-rank', `${getRankName(save.rankPoints)} ${save.rankPoints}`);
         setText('top-coins', Number(save.coins || 0).toLocaleString());
         setText('lobby-wr', `${save.wins || 0}胜`);
+        const tEl = document.getElementById('top-title');
+        if (tEl) tEl.classList.toggle('hidden', !save.bossCleared);
         const m = document.getElementById('btn-mute');
         if (m) m.textContent = save.muted ? '🔇' : '🔊';
     }
@@ -791,8 +839,9 @@
 
     function renderSelect() {
         const isR = mode === 'ranked';
-        setText('sel-title', isR ? '🏆 排位赛 · 选择出战角色' : '⚔️ 自由对战 · 选择出战角色');
-        document.getElementById('sel-mode-toggle')?.classList.toggle('hidden', isR);
+        const isB = mode === 'boss';
+        setText('sel-title', isB ? '⚡ 限时魔王 · 选择你的挑战者' : isR ? '🏆 排位赛 · 选择出战角色' : '⚔️ 自由对战 · 选择出战角色');
+        document.getElementById('sel-mode-toggle')?.classList.toggle('hidden', isR || isB);
         const aiBtn = document.getElementById('btn-vs-ai'), p2Btn = document.getElementById('btn-vs-2p');
         if (aiBtn && p2Btn) {
             aiBtn.className = `px-2.5 py-0.5 rounded-full text-[10px] font-black ${!vs2P ? 'bg-amber-500 text-black' : 'text-amber-200'}`;
@@ -806,7 +855,7 @@
         if (grid) {
             grid.innerHTML = FIGHTERS.map(f => {
                 const c1 = save.p1Id === f.id ? 'active-p1' : '';
-                const c2 = (!isR && save.p2Id === f.id) ? 'active-p2' : '';
+                const c2 = (!isR && !isB && save.p2Id === f.id) ? 'active-p2' : '';
                 return `<button type="button" data-pick="${f.id}" class="sel-card ${c1} ${c2} panel rounded-xl p-2 flex flex-col items-center justify-center gap-0.5 text-center">
                     <span class="text-2xl leading-none">${f.emoji}</span>
                     <span class="text-xs font-black text-amber-100 truncate w-full">${f.name}</span>
@@ -816,7 +865,7 @@
             grid.querySelectorAll('[data-pick]').forEach(btn => {
                 btn.addEventListener('click', () => {
                     const id = btn.dataset.pick;
-                    if (!isR && vs2P && selectSlot === 'p2') save.p2Id = id;
+                    if (!isR && !isB && vs2P && selectSlot === 'p2') save.p2Id = id;
                     else { save.p1Id = id; save.kanbanId = id; }
                     persist(); sfx('click'); renderSelect();
                 });
@@ -825,8 +874,8 @@
         const f1 = getFDef(save.p1Id), f2 = getFDef(save.p2Id);
         setText('sel-p1-name', f1.name);
         setText('sel-p1-skill', `${f1.skillName} / ${f1.superName}`);
-        setText('sel-p2-name', isR ? '按段位自动匹配' : f2.name);
-        setText('sel-p2-skill', isR ? '随机强敌AI' : `${f2.skillName} / ${f2.superName}`);
+        setText('sel-p2-name', isB ? '终焉 · Gemini 魔王' : isR ? '按段位自动匹配' : f2.name);
+        setText('sel-p2-skill', isB ? '2000HP / 瞬步躲波 / 连招' : isR ? '随机强敌AI' : `${f2.skillName} / ${f2.superName}`);
     }
 
     function renderSkins() {
@@ -888,6 +937,35 @@
         if (xb) {
             xb.textContent = save.claimedXmas ? '已领取' : '领取';
             xb.className = `px-4 py-1.5 rounded-lg text-xs font-black shrink-0 ${save.claimedXmas ? 'bg-slate-600 text-slate-300' : 'bg-emerald-600 text-white active:scale-95'}`;
+        }
+        const db = document.getElementById('btn-claim-daily');
+        const dailyDone = save.lastDailySupply === todayStr();
+        if (db) {
+            db.textContent = dailyDone ? '今日已领' : '领取';
+            db.className = `px-4 py-1.5 rounded-lg text-xs font-black shrink-0 ${dailyDone ? 'bg-slate-600 text-slate-300' : 'bg-sky-600 text-white active:scale-95'}`;
+        }
+        setText('boss-wins-badge', `已击败 ${save.bossWins || 0} 次`);
+        const bmg = document.getElementById('boss-milestone-grid');
+        if (bmg) {
+            bmg.innerHTML = BOSS_MILESTONES.map(m => {
+                const cur = Math.min(m.goal, save.bossWins || 0);
+                const done = cur >= m.goal, claimed = (save.claimedBossMilestones || []).includes(m.id);
+                return `<div class="rounded-xl p-2.5 bg-black/55 border border-purple-400/40 flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                        <div class="text-[11px] font-black text-purple-100 truncate">${m.title} (${cur}/${m.goal})</div>
+                        <div class="text-[9px] text-yellow-200/85">奖励 ${m.reward}💎</div>
+                    </div>
+                    <button type="button" data-bm="${m.id}" ${claimed || !done ? 'disabled' : ''} class="px-2.5 py-1 rounded-lg text-[10px] font-black shrink-0 ${claimed ? 'bg-slate-700 text-slate-400' : done ? 'bg-purple-600 text-white active:scale-95' : 'bg-slate-800 text-slate-400'}">${claimed ? '已领' : done ? '领取' : '未达成'}</button>
+                </div>`;
+            }).join('');
+            bmg.querySelectorAll('[data-bm]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const m = BOSS_MILESTONES.find(x => x.id === btn.dataset.bm);
+                    if (!m || (save.claimedBossMilestones || []).includes(m.id) || (save.bossWins || 0) < m.goal) return;
+                    save.claimedBossMilestones.push(m.id); save.coins += m.reward;
+                    persist(); syncTop(); renderEvents(); sfx('super'); toast(`⚡ 里程碑奖励 +${m.reward}💎`);
+                });
+            });
         }
         const cg = document.getElementById('checkin-grid');
         if (cg) {
@@ -1017,7 +1095,7 @@
             ['胜率', `${wr}%`],
             ['当前 / 最高连胜', `${save.streak || 0} / ${save.bestStreak || 0}`],
             ['EX 超必杀次数', save.supers || 0],
-            ['累计祈愿次数', save.pulls || 0],
+            ['击败魔王次数', save.bossWins || 0],
             ['已拥有皮肤', `${ownedCount} / 24`]
         ];
         g.innerHTML = items.map(([k, v]) => `<div class="rounded-xl p-2.5 bg-black/50 border border-amber-500/30 text-center"><div class="text-[10px] text-amber-200/75 font-bold">${k}</div><div class="text-sm sm:text-base font-black text-yellow-200 mt-0.5">${v}</div></div>`).join('');
@@ -1153,11 +1231,9 @@
         c.lineJoin = 'round';
         c.lineCap = 'round';
 
-        // 地面阴影
         c.fillStyle = 'rgba(0,0,0,0.42)';
         c.beginPath(); c.ellipse(0, 0, isSweep ? 48 : 36, 9, 0, 0, Math.PI * 2); c.fill();
 
-        // 腿脚（支持站姿 / 高踢 / 扫堂腿）
         c.fillStyle = sk.skin; c.strokeStyle = outline; c.lineWidth = 2;
         if (isKick) {
             c.fillRect(-13, -34, 9, 30); c.strokeRect(-13, -34, 9, 30);
@@ -1190,7 +1266,6 @@
             c.fillRect(-16, -7, 15, 7); c.fillRect(3, -7, 15, 7);
         }
 
-        // 后发
         const hGrad = c.createLinearGradient(0, -148 + bob, 0, -45 + bob);
         hGrad.addColorStop(0, sk.hair); hGrad.addColorStop(1, sk.hair2);
         c.fillStyle = hGrad; c.strokeStyle = outline; c.lineWidth = 2.2;
@@ -1201,7 +1276,6 @@
             c.beginPath(); c.ellipse(-4, -96 + bob, 36, 48, 0, 0, Math.PI * 2); c.fill(); c.stroke();
         }
 
-        // 服装
         c.fillStyle = sk.outfit; c.strokeStyle = outline; c.lineWidth = 2.2;
         if (fid === 'grok') {
             c.fillStyle = sk.accent;
@@ -1233,7 +1307,6 @@
             c.fillStyle = sk.accent; c.fillRect(-4, -76 + bob, 8, 3);
         }
 
-        // 头部与五官
         c.fillStyle = sk.skin; c.strokeStyle = outline; c.lineWidth = 2.4;
         c.beginPath(); c.arc(0, -112 + bob, 28, 0, Math.PI * 2); c.fill(); c.stroke();
         c.fillStyle = 'rgba(251, 113, 133, 0.35)';
@@ -1256,7 +1329,6 @@
         c.beginPath(); c.arc(3, -101 + bob, 4, 0.1, Math.PI - 0.1); c.stroke();
         if (fid === 'grok') { c.fillStyle = '#fff'; c.fillRect(5, -100 + bob, 2.5, 2.5); }
 
-        // 刘海
         c.fillStyle = hGrad; c.strokeStyle = outline; c.lineWidth = 2;
         c.beginPath(); c.arc(0, -118 + bob, 29, Math.PI * 0.98, Math.PI * 2.02);
         c.lineTo(22, -112 + bob); c.lineTo(8, -120 + bob); c.lineTo(0, -110 + bob); c.lineTo(-10, -120 + bob); c.lineTo(-22, -112 + bob);
@@ -1266,7 +1338,6 @@
             c.beginPath(); c.ellipse(24, -84 + bob, 7, 22, 0.12, 0, Math.PI * 2); c.fill(); c.stroke();
         }
 
-        // 头饰/角/耳
         if (fid === 'gemini') {
             c.fillStyle = sk.hair;
             c.beginPath(); c.moveTo(-22, -134 + bob); c.lineTo(-26, -158 + bob); c.lineTo(-6, -142 + bob); c.closePath(); c.fill(); c.stroke();
@@ -1304,7 +1375,6 @@
             c.beginPath(); c.ellipse(-6, -144 + bob, 22, 8, -0.22, 0, Math.PI * 2); c.fill(); c.stroke();
         }
 
-        // 攻击弧光特效
         if (isPunch) {
             c.save();
             c.fillStyle = sk.skin; c.strokeStyle = outline; c.lineWidth = 2;
@@ -1372,21 +1442,26 @@
         }
     }
 
-    /* ==================== 战斗引擎 ==================== */
+    /* ==================== 战斗引擎（含 Boss、平衡性、防墙角保护、独立技能CD） ==================== */
     const GROUND_Y = 580;
     let p1 = null, p2 = null, projs = [], parts = [], ghosts = [], effects = [], popups = [];
     let p1Wins = 0, p2Wins = 0, roundNo = 1, timer = 99, secAcc = 0;
     let introT = 0, hitstop = 0, shake = 0, superFlash = 0, superText = '', lastLoopTime = 0;
     const keys = {}, joy = { x: 0, y: 0, active: false };
 
-    function makeFighter(fid, x, isP1) {
-        const def = getFDef(fid), sk = getSkin(fid);
+    function makeFighter(fid, x, isP1, isBoss = false) {
+        const def = getFDef(fid);
+        const sk = isBoss
+            ? { id: 'boss_gem', name: '终焉魔王', cost: 0, hair: '#4c1d95', hair2: '#ec4899', outfit: '#090420', accent: '#facc15', weapon: '#a855f7', skin: '#f5d0fe' }
+            : getSkin(fid);
+        const maxHp = isBoss ? 2000 : 1000;
         return {
-            id: fid, def, sk, isP1, x, y: GROUND_Y, vx: 0, vy: 0, face: isP1 ? 1 : -1,
-            hp: 1000, maxHp: 1000, energy: 100,
-            st: 'idle', stT: 0, crouch: false, cd: 0,
+            id: fid, def, sk, isP1, isBoss, phase: 1, x, y: GROUND_Y, vx: 0, vy: 0, face: isP1 ? 1 : -1,
+            hp: maxHp, maxHp, energy: isBoss ? 150 : 100,
+            st: 'idle', stT: 0, crouch: false, cd: 0, skillCd: 0,
             atkType: '', canCancel: false, combo: 0, comboT: 0,
-            scaleX: 1, scaleY: 1, slowT: 0, shieldT: 0, droneT: 0, droneShots: 0
+            scaleX: 1, scaleY: 1, slowT: 0, shieldT: 0, droneT: 0, droneShots: 0,
+            dodgeCd: 0, comboQueue: [], comboCd: 0, invT: 0, hitCount: 0
         };
     }
 
@@ -1399,9 +1474,10 @@
 
     function startMatch() {
         p1Wins = 0; p2Wins = 0; roundNo = 1;
-        const p2id = mode === 'ranked' ? FIGHTERS[Math.floor(Math.random() * FIGHTERS.length)].id : save.p2Id;
-        p1 = makeFighter(save.p1Id, 340, true);
-        p2 = makeFighter(p2id, 940, false);
+        const isB = mode === 'boss';
+        const p2id = isB ? 'gemini' : mode === 'ranked' ? FIGHTERS[Math.floor(Math.random() * FIGHTERS.length)].id : save.p2Id;
+        p1 = makeFighter(save.p1Id, 340, true, false);
+        p2 = makeFighter(p2id, 940, false, isB);
         showView('battle');
         startRound();
     }
@@ -1410,9 +1486,10 @@
         [p1, p2].forEach((f, idx) => {
             if (!f) return;
             f.x = idx === 0 ? 110 : 1170; f.y = GROUND_Y; f.vx = 0; f.vy = 0;
-            f.hp = 1000; f.st = 'idle'; f.stT = 0; f.crouch = false;
-            f.cd = 0; f.canCancel = false; f.combo = 0; f.comboT = 0;
+            f.hp = f.maxHp; f.phase = 1; f.st = 'idle'; f.stT = 0; f.crouch = false;
+            f.cd = 0; f.skillCd = 0; f.canCancel = false; f.combo = 0; f.comboT = 0;
             f.slowT = 0; f.shieldT = 0; f.droneT = 0; f.scaleX = 1; f.scaleY = 1;
+            f.dodgeCd = 0; f.comboQueue = []; f.comboCd = 0; f.invT = 0; f.hitCount = 0;
         });
         projs = []; parts = []; ghosts = []; effects = []; popups = [];
         timer = 99; secAcc = 0; introT = 85; superFlash = 0; battleState = 'intro';
@@ -1430,11 +1507,50 @@
         effects.push({ type: 'ring', x, y, r: 10, maxR, col, life: 16, maxLife: 16 });
     }
 
+    function addFloatText(x, y, txt, col = '#fde047', size = 24) {
+        popups.push({ x, y, vy: -2.2, txt, col, size, life: 36, maxLife: 36 });
+    }
+
     function applyDmg(att, def, dmg, kb, energyGain = 14, liftY = 0) {
-        if (!att || !def || def.hp <= 0) return;
-        const actualDmg = def.shieldT > 0 ? Math.round(dmg * 0.45) : dmg;
+        if (!att || !def || def.hp <= 0 || def.invT > 0) return;
+        const isCounter = def.st === 'atk';
+        const mult = isCounter ? 1.2 : 1.0;
+        const actualDmg = Math.round((def.shieldT > 0 ? dmg * 0.45 : dmg) * mult);
         def.hp = Math.max(0, def.hp - actualDmg);
-        def.st = 'hit'; def.stT = 15; def.vx = att.face * kb;
+
+        if (def.isBoss && def.phase === 1 && def.hp <= def.maxHp * 0.5 && def.hp > 0) {
+            def.phase = 2;
+            def.energy = Math.min(300, def.energy + 120);
+            shake = 18;
+            addRing(def.x, def.y - 72, '#a855f7', 220);
+            addFloatText(def.x, def.y - 165, 'BOSS PHASE 2!', '#e879f9', 36);
+            sfx('super');
+        }
+
+        const inCorner = def.x <= 115 || def.x >= 1165;
+        def.hitCount = (def.hitCount || 0) + 1;
+        if (def.hp > 0 && ((inCorner && def.hitCount >= 4) || def.hitCount >= 6)) {
+            def.hitCount = 0;
+            def.invT = 46;
+            def.st = 'idle';
+            def.stT = 0;
+            def.vx = att.face * 9;
+            def.vy = -8;
+            att.vx = -att.face * 15;
+            addRing(def.x, def.y - 72, '#38bdf8', 150);
+            addFloatText(def.x, def.y - 155, 'BREAK!', '#38bdf8', 32);
+            sfx('super');
+            syncHud();
+            return;
+        }
+
+        def.st = 'hit'; def.stT = 15;
+        if (inCorner) {
+            att.vx = -att.face * Math.max(10, kb * 1.15);
+            def.vx = att.face * 2.5;
+        } else {
+            def.vx = att.face * kb;
+        }
         if (liftY) { def.vy = liftY; def.y = Math.min(def.y, GROUND_Y - 2); }
         att.energy = Math.min(300, att.energy + energyGain);
         def.energy = Math.min(300, def.energy + 8);
@@ -1442,6 +1558,8 @@
         att.comboT = 48;
         hitstop = actualDmg >= 90 ? 6 : actualDmg >= 60 ? 4 : 3;
         shake = Math.max(shake, actualDmg >= 90 ? 14 : 7);
+
+        if (isCounter) addFloatText(def.x, def.y - 148, 'COUNTER!', '#fb7185', 26);
         popups.push({
             x: def.x + (Math.random() - 0.5) * 32,
             y: def.y - 115,
@@ -1464,6 +1582,7 @@
         if (!f || !opp || battleState !== 'fight' || f.st === 'hit') return;
         const allowCancel = f.canCancel && f.atkType === 'j' && (type === 'k' || type === 'u' || type === 'i');
         if (f.cd > 0 && !allowCancel) return;
+        if (allowCancel) addFloatText(f.x, f.y - 142, 'CANCEL!', '#38bdf8', 22);
 
         f.face = opp.x >= f.x ? 1 : -1;
         f.atkType = type;
@@ -1483,73 +1602,82 @@
             }
             sfx('click');
         } else if (type === 'u') {
-            f.st = 'atk'; f.stT = 16; f.cd = 30; f.canCancel = false;
+            if (f.skillCd > 0) {
+                if (f.isP1) toast(`技能冷却中 (${(f.skillCd / 60).toFixed(1)}s)`);
+                return;
+            }
+            f.st = 'atk'; f.stT = 16; f.cd = f.isBoss && f.phase === 2 ? 22 : (f.id === 'zai' ? 26 : 30); f.canCancel = false;
+            f.skillCd = (f.isBoss && f.phase === 2) ? 120 : (f.id === 'zai' ? 150 : 180);
             f.energy = Math.min(300, f.energy + 12);
             if (f.id === 'gemini') {
-                projs.push({ kind: 'star', x: f.x + f.face * 45, y: f.y - 102, vx: f.face * 11.5, vy: 0, dmg: 42, col: f.sk.accent, isP1: f.isP1, r: 14, life: 95 });
-                projs.push({ kind: 'star', x: f.x + f.face * 36, y: f.y - 52, vx: f.face * 10.5, vy: 0, dmg: 42, col: f.sk.hair2, isP1: f.isP1, r: 14, life: 95 });
+                projs.push({ kind: 'star', x: f.x + f.face * 45, y: f.y - 102, vx: f.face * 11.5, vy: 0, dmg: f.isBoss ? 48 : 35, col: f.sk.accent, isP1: f.isP1, r: 14, life: 95 });
+                projs.push({ kind: 'star', x: f.x + f.face * 36, y: f.y - 52, vx: f.face * 10.5, vy: 0, dmg: f.isBoss ? 48 : 35, col: f.sk.hair2, isP1: f.isP1, r: 14, life: 95 });
+                if (f.isBoss && f.phase === 2) {
+                    projs.push({ kind: 'star', x: f.x + f.face * 40, y: f.y - 138, vx: f.face * 12.5, vy: 0.8, dmg: 40, col: '#a855f7', isP1: f.isP1, r: 14, life: 95 });
+                }
             } else if (f.id === 'dragon') {
-                projs.push({ kind: 'shield', x: f.x + f.face * 55, y: f.y - 74, vx: f.face * 5.8, vy: 0, dmg: 76, col: f.sk.weapon, isP1: f.isP1, r: 28, life: 130 });
+                projs.push({ kind: 'shield', x: f.x + f.face * 55, y: f.y - 74, vx: f.face * 5.8, vy: 0, dmg: 62, col: f.sk.weapon, isP1: f.isP1, r: 28, life: 130 });
             } else if (f.id === 'deepseek') {
-                projs.push({ kind: 'wave', x: f.x + f.face * 50, y: f.y - 36, vx: f.face * 7.5, vy: 0, accel: f.face * 0.28, dmg: 74, col: f.sk.weapon, isP1: f.isP1, r: 22, life: 110, kb: 16 });
+                projs.push({ kind: 'wave', x: f.x + f.face * 50, y: f.y - 36, vx: f.face * 7.5, vy: 0, accel: f.face * 0.28, dmg: 72, col: f.sk.weapon, isP1: f.isP1, r: 22, life: 110, kb: 16 });
             } else if (f.id === 'grok') {
-                for (let k = 0; k < 4; k++) ghosts.push({ fid: f.id, sk: f.sk, x: f.x + f.face * k * 45, y: f.y, face: f.face, life: 12 });
-                f.x = Math.max(85, Math.min(1195, f.x + f.face * 195));
+                for (let k = 0; k < 4; k++) ghosts.push({ fid: f.id, sk: f.sk, x: f.x + f.face * k * 42, y: f.y, face: f.face, life: 12 });
+                f.x = Math.max(85, Math.min(1195, f.x + f.face * 170));
                 effects.push({ type: 'xcut', x: f.x, y: f.y - 72, col: f.sk.accent, life: 18, maxLife: 18 });
-                if (Math.abs(f.x - opp.x) < 145 && Math.abs(f.y - opp.y) < 110) applyDmg(f, opp, 92, 13.5, 18);
+                if (Math.abs(f.x - opp.x) < 140 && Math.abs(f.y - opp.y) < 110) applyDmg(f, opp, 74, 12.5, 18);
             } else if (f.id === 'claude') {
-                [-1.8, 0, 1.8].forEach(vy => projs.push({ kind: 'scroll', x: f.x + f.face * 45, y: f.y - 76, vx: f.face * 11, vy, dmg: 32, col: f.sk.accent, isP1: f.isP1, r: 12, life: 95 }));
+                [-2.2, 0, 2.2].forEach(vy => projs.push({ kind: 'scroll', x: f.x + f.face * 45, y: f.y - 76, vx: f.face * 11.5, vy, dmg: 36, col: f.sk.accent, isP1: f.isP1, r: 13, life: 100 }));
             } else if (f.id === 'kimi') {
-                projs.push({ kind: 'moon', x: f.x + f.face * 48, y: f.y - 74, vx: f.face * 14, vy: 0, owner: f, returning: false, hitCd: 0, dmg: 46, col: f.sk.weapon, isP1: f.isP1, r: 18, life: 120 });
+                projs.push({ kind: 'moon', x: f.x + f.face * 48, y: f.y - 74, vx: f.face * 14, vy: 0, owner: f, returning: false, hitCd: 0, dmg: 50, col: f.sk.weapon, isP1: f.isP1, r: 19, life: 125 });
             } else if (f.id === 'zai') {
-                f.droneT = 28; f.droneShots = 2;
-                projs.push({ kind: 'laser', x: f.x + f.face * 54, y: f.y - 98, vx: f.face * 19, vy: 0, dmg: 38, col: f.sk.accent, isP1: f.isP1, r: 10, life: 70 });
+                f.droneT = 26; f.droneShots = 2;
+                projs.push({ kind: 'laser', x: f.x + f.face * 54, y: f.y - 98, vx: f.face * 19.5, vy: 0, dmg: 44, col: f.sk.accent, isP1: f.isP1, r: 11, life: 72 });
             } else if (f.id === 'qinghua') {
-                [-11.5, -8.5, -6].forEach((vy, idx) => projs.push({ kind: 'petal', x: f.x + f.face * (35 + idx * 12), y: f.y - 82, vx: f.face * (6.5 + idx * 1.4), vy, grav: 0.42, dmg: 36, col: f.sk.accent, isP1: f.isP1, r: 13, life: 95 }));
+                [-10.5, -7.8, -5.2].forEach((vy, idx) => projs.push({ kind: 'petal', x: f.x + f.face * (38 + idx * 14), y: f.y - 82, vx: f.face * (7.2 + idx * 1.4), vy, grav: 0.36, dmg: 42, col: f.sk.accent, isP1: f.isP1, r: 14, life: 100 }));
             }
             sfx('click');
         } else if (type === 'i') {
-            if (f.energy < 100) return toast('能量不足 1 格！');
+            if (f.energy < 100) { if (f.isP1) toast('能量不足 1 格！'); return; }
             f.energy -= 100; f.st = 'super'; f.stT = 28; f.cd = 40; f.canCancel = false;
             if (f.isP1) { save.supers = (save.supers || 0) + 1; persist(); }
-            superFlash = 34; superText = `${f.def.name} · ${f.def.superName}`;
+            superFlash = 34; superText = f.isBoss ? '终焉魔王 · 星穹崩裂' : `${f.def.name} · ${f.def.superName}`;
             sfx('super'); shake = 15;
             if (f.id === 'gemini') {
                 effects.push({ type: 'beam', x: opp.x - 55, y: 0, w: 60, h: GROUND_Y, col: f.sk.accent, life: 26, maxLife: 26 });
                 effects.push({ type: 'beam', x: opp.x + 55, y: 0, w: 60, h: GROUND_Y, col: f.sk.hair2, life: 26, maxLife: 26 });
-                f.hp = Math.min(1000, f.hp + 95);
-                if (Math.abs(f.x - opp.x) < 720) applyDmg(f, opp, 190, 14, 0, -10);
+                f.hp = Math.min(f.maxHp, f.hp + (f.isBoss ? 110 : 60));
+                if (Math.abs(f.x - opp.x) < 720) applyDmg(f, opp, f.isBoss ? 210 : 175, 14, 0, -10);
             } else if (f.id === 'dragon') {
                 const bx = f.face > 0 ? f.x + 40 : 0, bw = f.face > 0 ? 1280 - bx : f.x - 40;
                 effects.push({ type: 'hbeam', x: bx, y: f.y - 108, w: bw, h: 68, col: f.sk.weapon, life: 28, maxLife: 28 });
-                if (Math.sign(opp.x - f.x) === f.face || Math.abs(opp.x - f.x) < 120) applyDmg(f, opp, 210, 20, 0, -8);
+                if (Math.sign(opp.x - f.x) === f.face || Math.abs(opp.x - f.x) < 120) applyDmg(f, opp, 185, 20, 0, -8);
             } else if (f.id === 'deepseek') {
                 effects.push({ type: 'beam', x: opp.x, y: 0, w: 120, h: GROUND_Y, col: f.sk.weapon, life: 30, maxLife: 30 });
-                applyDmg(f, opp, 195, 8, 0, -18);
+                applyDmg(f, opp, 185, 8, 0, -18);
             } else if (f.id === 'grok') {
                 effects.push({ type: 'xcut', x: opp.x, y: opp.y - 72, col: '#ef4444', life: 28, maxLife: 28, big: true });
                 effects.push({ type: 'beam', x: opp.x, y: 0, w: 72, h: GROUND_Y, col: f.sk.accent, life: 22, maxLife: 22 });
-                applyDmg(f, opp, 220, 18, 0, -9);
+                applyDmg(f, opp, 195, 18, 0, -9);
             } else if (f.id === 'claude') {
-                f.shieldT = 180; f.hp = Math.min(1000, f.hp + 130);
+                f.shieldT = 200; f.hp = Math.min(f.maxHp, f.hp + 110);
                 addRing(f.x, f.y - 72, '#fde047', 260);
-                if (Math.abs(f.x - opp.x) < 360) applyDmg(f, opp, 165, 22, 0);
+                if (Math.abs(f.x - opp.x) < 380) applyDmg(f, opp, 185, 20, 0);
             } else if (f.id === 'kimi') {
-                opp.slowT = 120;
+                opp.slowT = 150;
                 effects.push({ type: 'moon', x: opp.x, y: opp.y - 120, r: 96, col: '#e0f2fe', life: 30, maxLife: 30 });
-                applyDmg(f, opp, 190, 12, 0, -7);
+                applyDmg(f, opp, 185, 12, 0, -7);
             } else if (f.id === 'zai') {
                 for (let gx = 160; gx <= 1120; gx += 240) effects.push({ type: 'beam', x: gx, y: 0, w: 28, h: GROUND_Y, col: f.sk.accent, life: 26, maxLife: 26 });
                 applyDmg(f, opp, 200, 14, 0, -8);
             } else if (f.id === 'qinghua') {
-                addRing(f.x, f.y - 72, f.sk.accent, 220);
-                effects.push({ type: 'beam', x: f.x, y: f.y - 260, w: 220, h: 260, col: f.sk.weapon, life: 28, maxLife: 28 });
-                if (Math.abs(f.x - opp.x) < 300) applyDmg(f, opp, 195, 16, 0, -14);
+                addRing(f.x, f.y - 72, f.sk.accent, 230);
+                effects.push({ type: 'beam', x: f.x, y: f.y - 260, w: 240, h: 260, col: f.sk.weapon, life: 28, maxLife: 28 });
+                if (Math.abs(f.x - opp.x) < 340) applyDmg(f, opp, 205, 16, 0, -14);
             }
         }
     }
 
-    function hpColor(pct) {
+    function hpColor(pct, isBoss = false) {
+        if (isBoss) return '#a855f7';
         if (pct > 50) return '#22c55e';
         if (pct > 25) return '#f59e0b';
         return '#ef4444';
@@ -1557,23 +1685,33 @@
 
     function syncHud() {
         if (!p1 || !p2) return;
-        setText('hud-p1-name', p1.def.name); setText('hud-p2-name', p2.def.name);
+        setText('hud-p1-name', p1.def.name);
+        setText('hud-p2-name', p2.isBoss ? (p2.phase === 2 ? '终焉魔王 [暴走]' : '终焉 · Gemini 魔王') : p2.def.name);
         setText('hud-p1-wins', '●'.repeat(p1Wins) + '○'.repeat(Math.max(0, 2 - p1Wins)));
         setText('hud-p2-wins', '●'.repeat(p2Wins) + '○'.repeat(Math.max(0, 2 - p2Wins)));
         setText('hud-timer', String(timer).padStart(2, '0'));
-        const setHp = (id, pct) => {
+        const setHp = (id, pct, isBoss = false) => {
             const el = document.getElementById(id);
             if (!el) return;
             const p = Math.max(0, Math.min(100, pct));
             el.style.width = `${p}%`;
-            el.style.background = hpColor(p);
+            el.style.background = hpColor(p, isBoss);
         };
         const setW = (id, pct) => { const el = document.getElementById(id); if (el) el.style.width = `${Math.max(0, Math.min(100, pct))}%`; };
-        setHp('hud-p1-hp', (p1.hp / p1.maxHp) * 100);
-        setHp('hud-p2-hp', (p2.hp / p2.maxHp) * 100);
+        setHp('hud-p1-hp', (p1.hp / p1.maxHp) * 100, false);
+        setHp('hud-p2-hp', (p2.hp / p2.maxHp) * 100, p2.isBoss);
         for (let i = 0; i < 3; i++) {
             setW(`hud-p1-e${i}`, Math.max(0, Math.min(100, p1.energy - i * 100)));
             setW(`hud-p2-e${i}`, Math.max(0, Math.min(100, p2.energy - i * 100)));
+        }
+        const uMask = document.getElementById('u-cd-mask');
+        if (uMask) {
+            if (p1.skillCd > 0) {
+                uMask.classList.remove('hidden');
+                uMask.textContent = (p1.skillCd / 60).toFixed(1);
+            } else {
+                uMask.classList.add('hidden');
+            }
         }
     }
 
@@ -1581,21 +1719,43 @@
         battleState = 'end';
         const win = p1Wins >= 2;
         save.matches = (save.matches || 0) + 1;
-        if (win) {
+        if (mode === 'boss') {
+            if (win) {
+                save.wins = (save.wins || 0) + 1;
+                save.bossWins = (save.bossWins || 0) + 1;
+                if (!save.bossCleared) {
+                    save.bossCleared = true;
+                    save.coins += 5000;
+                    setText('ov-title', '👑 弑神成功！首通终焉魔王');
+                    setText('ov-sub', '获得限定称号「弑神者」 + 赏金 5000💎');
+                } else {
+                    save.coins += 800;
+                    setText('ov-title', '⚡ 再次讨伐终焉魔王！');
+                    setText('ov-sub', '奖励 +800💎（讨伐次数已记入里程碑）');
+                }
+            } else {
+                save.losses = (save.losses || 0) + 1;
+                save.coins += 150;
+                setText('ov-title', '💥 败北于终焉魔王');
+                setText('ov-sub', '安慰奖励 +150💎 · 抓准瞬步后摇再战！');
+            }
+        } else if (win) {
             save.wins = (save.wins || 0) + 1;
             save.streak = (save.streak || 0) + 1;
             save.bestStreak = Math.max(save.bestStreak || 0, save.streak);
             save.coins += mode === 'ranked' ? 300 : 150;
             if (mode === 'ranked') save.rankPoints += 50;
+            setText('ov-title', '🏆 胜利！K.O.');
+            setText('ov-sub', mode === 'ranked' ? '排位 +50 · 奖励 +300💎' : '奖励 +150💎');
         } else {
             save.losses = (save.losses || 0) + 1;
             save.streak = 0;
             save.coins += 80;
             if (mode === 'ranked') save.rankPoints = Math.max(0, save.rankPoints - 25);
+            setText('ov-title', '💥 惜败！再来一局');
+            setText('ov-sub', mode === 'ranked' ? '排位 -25 · 鼓励 +80💎' : '鼓励 +80💎');
         }
         persist(); syncTop();
-        setText('ov-title', win ? '🏆 胜利！K.O.' : '💥 惜败！再来一局');
-        setText('ov-sub', mode === 'ranked' ? (win ? '排位 +50 · 奖励 +300💎' : '排位 -25 · 鼓励 +80💎') : (win ? '奖励 +150💎' : '鼓励 +80💎'));
         document.getElementById('btn-ov-resume')?.classList.add('hidden');
         openModal('modal-overlay');
     }
@@ -1638,7 +1798,7 @@
         if (keys['KeyU']) { doAttack(p1, p2, 'u'); keys['KeyU'] = false; }
         if (keys['KeyI']) { doAttack(p1, p2, 'i'); keys['KeyI'] = false; }
 
-        if (vs2P && mode !== 'ranked') {
+        if (vs2P && mode !== 'ranked' && mode !== 'boss') {
             const p2Spd = (p2.slowT > 0 ? 3.8 : 7.0) * dtScale;
             p2.crouch = keys['ArrowDown'] && p2.y >= GROUND_Y;
             if (p2.st !== 'hit') {
@@ -1650,14 +1810,82 @@
             if (keys['Numpad3'] || keys['Slash']) { doAttack(p2, p1, 'u'); keys['Numpad3'] = keys['Slash'] = false; }
             if (keys['Numpad0'] || keys['Semicolon'] || keys['Quote']) { doAttack(p2, p1, 'i'); keys['Numpad0'] = keys['Semicolon'] = keys['Quote'] = false; }
         } else if (p2.st !== 'hit') {
-            const dist = p1.x - p2.x, aiSpd = (p2.slowT > 0 ? 2.4 : 4.6) * dtScale;
-            if (Math.abs(dist) > 130) p2.vx = Math.sign(dist) * aiSpd;
-            else {
-                p2.vx = 0;
-                if (Math.random() < 0.045) doAttack(p2, p1, Math.random() < 0.55 ? 'j' : 'k');
+            const dist = p1.x - p2.x, absD = Math.abs(dist);
+            if (p2.isBoss) {
+                if (p2.dodgeCd > 0) p2.dodgeCd--;
+                if (p2.comboCd > 0) p2.comboCd--;
+                const threat = projs.find(pr => pr.isP1 && Math.abs(pr.x - p2.x) < 175 && Math.sign(pr.vx) === Math.sign(p2.x - pr.x));
+                if (threat && p2.dodgeCd <= 0 && p2.st === 'idle') {
+                    p2.dodgeCd = p2.phase === 2 ? 70 : 115;
+                    if (Math.random() < 0.65) {
+                        for (let k = 0; k < 3; k++) ghosts.push({ fid: p2.id, sk: p2.sk, x: p2.x + Math.sign(dist) * k * 45, y: p2.y, face: p2.face, life: 12 });
+                        p2.x = Math.max(85, Math.min(1195, p2.x + Math.sign(dist || 1) * 145));
+                        addFloatText(p2.x, p2.y - 148, 'DODGE!', '#c084fc', 24);
+                        addRing(p2.x, p2.y - 72, '#a855f7', 65);
+                    } else if (p2.y >= GROUND_Y) {
+                        p2.vy = -17.5;
+                        addFloatText(p2.x, p2.y - 148, 'JUMP!', '#e879f9', 22);
+                    }
+                }
+                if (p2.comboQueue.length > 0 && p2.comboCd <= 0) {
+                    const nextAct = p2.comboQueue.shift();
+                    doAttack(p2, p1, nextAct);
+                    p2.comboCd = nextAct === 'j' ? 10 : nextAct === 'k' ? 16 : 24;
+                } else {
+                    const aiSpd = (p2.slowT > 0 ? 3.2 : (p2.phase === 2 ? 6.4 : 5.4)) * dtScale;
+                    if (absD > 125) p2.vx = Math.sign(dist) * aiSpd;
+                    else {
+                        p2.vx = 0;
+                        if (Math.random() < (p2.phase === 2 ? 0.085 : 0.055)) {
+                            if (p2.phase === 2 && p2.energy >= 100 && Math.random() < 0.35) p2.comboQueue = ['j', 'k', 'i'];
+                            else if (Math.random() < 0.55) p2.comboQueue = ['j', 'k', 'u'];
+                            else doAttack(p2, p1, Math.random() < 0.55 ? 'j' : 'k');
+                        }
+                    }
+                    if (absD > 200 && p2.skillCd <= 0 && Math.random() < (p2.phase === 2 ? 0.045 : 0.028)) doAttack(p2, p1, 'u');
+                    if (p2.energy >= 100 && absD < 520 && Math.random() < (p2.phase === 2 ? 0.018 : 0.01)) doAttack(p2, p1, 'i');
+                }
+            } else {
+                // 排位赛分段难度平滑曲线（青铜轻松练手，超影2402+ 才是完全体）
+                const tier = mode === 'ranked' ? Math.max(0, Math.min(1, (save.rankPoints - 1000) / 1400)) : 0.2;
+                if (p2.dodgeCd > 0) p2.dodgeCd--;
+                if (p2.comboCd > 0) p2.comboCd--;
+
+                // 只有暗部/高段位 (tier >= 0.4) 才会识别来袭飞行道具并躲波
+                const threat = tier >= 0.4 ? projs.find(pr => pr.isP1 && Math.abs(pr.x - p2.x) < 165 && Math.sign(pr.vx) === Math.sign(p2.x - pr.x)) : null;
+                if (threat && p2.dodgeCd <= 0 && p2.st === 'idle' && Math.random() < (tier - 0.2) * 0.65) {
+                    p2.dodgeCd = Math.round(210 - tier * 100);
+                    if (tier >= 0.7 && Math.random() < 0.55) {
+                        for (let k = 0; k < 2; k++) ghosts.push({ fid: p2.id, sk: p2.sk, x: p2.x + Math.sign(dist) * k * 40, y: p2.y, face: p2.face, life: 10 });
+                        p2.x = Math.max(85, Math.min(1195, p2.x + Math.sign(dist || 1) * 125));
+                        addFloatText(p2.x, p2.y - 142, 'DODGE!', '#38bdf8', 22);
+                    } else if (p2.y >= GROUND_Y) {
+                        p2.vy = -17.2;
+                    }
+                }
+
+                // 执行 AI 连招队列
+                if (p2.comboQueue.length > 0 && p2.comboCd <= 0) {
+                    const nextAct = p2.comboQueue.shift();
+                    doAttack(p2, p1, nextAct);
+                    p2.comboCd = nextAct === 'j' ? 12 : nextAct === 'k' ? 18 : 25;
+                } else {
+                    const aiSpd = (p2.slowT > 0 ? 2.1 + tier * 1.1 : 3.4 + tier * 2.6) * dtScale;
+                    if (absD > 125) p2.vx = Math.sign(dist) * aiSpd;
+                    else {
+                        p2.vx = 0;
+                        const atkRate = 0.022 + tier * 0.06;
+                        if (Math.random() < atkRate) {
+                            if (tier >= 0.85 && p2.energy >= 100 && Math.random() < 0.3) p2.comboQueue = ['j', 'k', 'i'];
+                            else if (tier >= 0.5 && Math.random() < 0.35 + tier * 0.25) p2.comboQueue = ['j', 'k', 'u'];
+                            else if (tier >= 0.25 && Math.random() < 0.4) p2.comboQueue = ['j', 'k'];
+                            else doAttack(p2, p1, Math.random() < 0.6 ? 'j' : 'k');
+                        }
+                    }
+                    if (absD > 200 && p2.skillCd <= 0 && Math.random() < (0.008 + tier * 0.03)) doAttack(p2, p1, 'u');
+                    if (p2.energy >= 100 && absD < 520 && Math.random() < (0.003 + tier * 0.015)) doAttack(p2, p1, 'i');
+                }
             }
-            if (Math.abs(dist) > 210 && Math.random() < 0.018) doAttack(p2, p1, 'u');
-            if (p2.energy >= 100 && Math.random() < 0.008) doAttack(p2, p1, 'i');
         }
 
         [p1, p2].forEach(f => {
@@ -1671,6 +1899,8 @@
             f.scaleX += (1 - f.scaleX) * 0.18;
             f.scaleY += (1 - f.scaleY) * 0.18;
             if (f.cd > 0) f.cd--;
+            if (f.skillCd > 0) f.skillCd--;
+            if (f.invT > 0) f.invT--;
             if (f.slowT > 0) f.slowT--;
             if (f.shieldT > 0) f.shieldT--;
             if (f.comboT > 0) { f.comboT--; if (f.comboT <= 0) f.combo = 0; }
@@ -1678,10 +1908,10 @@
                 f.droneT--;
                 if (f.droneT === 12 && f.droneShots > 1) {
                     f.droneShots--;
-                    projs.push({ kind: 'laser', x: f.x + f.face * 54, y: f.y - 72, vx: f.face * 19, vy: 0, dmg: 38, col: f.sk.accent, isP1: f.isP1, r: 10, life: 70 });
+                    projs.push({ kind: 'laser', x: f.x + f.face * 54, y: f.y - 72, vx: f.face * 19.5, vy: 0, dmg: 44, col: f.sk.accent, isP1: f.isP1, r: 11, life: 72 });
                 }
             }
-            if (f.stT > 0) { f.stT--; if (f.stT <= 0) { f.st = 'idle'; f.canCancel = false; } }
+            if (f.stT > 0) { f.stT--; if (f.stT <= 0) { f.st = 'idle'; f.canCancel = false; f.hitCount = 0; } }
             if (Math.abs(f.vx) > 5.2 || f.st === 'super') ghosts.push({ fid: f.id, sk: f.sk, x: f.x, y: f.y, face: f.face, life: 8 });
         });
         p1.face = p2.x >= p1.x ? 1 : -1;
@@ -1771,13 +2001,32 @@
             ctx.fillText(superText, 640, 210);
         }
 
+        if (p2 && p2.isBoss && p2.phase === 2) {
+            ctx.save();
+            ctx.strokeStyle = '#a855f7';
+            ctx.lineWidth = 4;
+            ctx.globalAlpha = 0.55 + Math.sin(t * 8) * 0.25;
+            ctx.beginPath(); ctx.arc(p2.x, p2.y - 72, 74 + Math.sin(t * 10) * 6, 0, Math.PI * 2); ctx.stroke();
+            ctx.restore();
+        }
+
         ghosts.forEach(g => {
             ctx.save(); ctx.globalAlpha = g.life * 0.04;
             drawFighter(ctx, g.fid, g.sk, g.x, g.y, 1.32, g.face, t, 'idle', false, false, '');
             ctx.restore();
         });
-        if (p1) drawFighter(ctx, p1.id, p1.sk, p1.x, p1.y, 1.32 * p1.scaleY, p1.face, t, p1.st, p1.crouch, false, p1.atkType);
-        if (p2) drawFighter(ctx, p2.id, p2.sk, p2.x, p2.y, 1.32 * p2.scaleY, p2.face, t, p2.st, p2.crouch, false, p2.atkType);
+        if (p1) {
+            ctx.save();
+            if (p1.invT > 0 && Math.floor(p1.invT / 3) % 2 === 0) ctx.globalAlpha = 0.45;
+            drawFighter(ctx, p1.id, p1.sk, p1.x, p1.y, 1.32 * p1.scaleY, p1.face, t, p1.st, p1.crouch, false, p1.atkType);
+            ctx.restore();
+        }
+        if (p2) {
+            ctx.save();
+            if (p2.invT > 0 && Math.floor(p2.invT / 3) % 2 === 0) ctx.globalAlpha = 0.45;
+            drawFighter(ctx, p2.id, p2.sk, p2.x, p2.y, (p2.isBoss ? 1.44 : 1.32) * p2.scaleY, p2.face, t, p2.st, p2.crouch, false, p2.atkType);
+            ctx.restore();
+        }
 
         effects.forEach(e => {
             const al = Math.max(0, e.life / e.maxLife);
@@ -1939,6 +2188,7 @@
 
             on('btn-menu-ranked', 'click', () => { mode = 'ranked'; showView('select'); });
             on('btn-menu-versus', 'click', () => { mode = 'versus'; showView('select'); });
+            on('btn-menu-boss', 'click', () => { mode = 'boss'; showView('select'); });
             on('btn-menu-gacha', 'click', () => showView('gacha'));
             on('btn-menu-skins', 'click', () => showView('skins'));
             on('btn-goto-skins-sm', 'click', () => showView('skins'));
@@ -1953,7 +2203,7 @@
             on('btn-vs-ai', 'click', () => { vs2P = false; renderSelect(); });
             on('btn-vs-2p', 'click', () => { vs2P = true; renderSelect(); });
             on('slot-p1', 'click', () => { selectSlot = 'p1'; });
-            on('slot-p2', 'click', () => { if (vs2P && mode !== 'ranked') selectSlot = 'p2'; });
+            on('slot-p2', 'click', () => { if (vs2P && mode !== 'ranked' && mode !== 'boss') selectSlot = 'p2'; });
             document.querySelectorAll('.stage-btn').forEach(b => b.addEventListener('click', () => { stage = b.dataset.stage; sfx('click'); renderSelect(); }));
             on('btn-start-battle', 'click', startMatch);
 
@@ -1964,6 +2214,12 @@
                 if (save.claimedXmas) return;
                 save.claimedXmas = true; save.coins += 1500; save.owned['gemini_xmas'] = true; save.eq['gemini'] = 'gemini_xmas';
                 persist(); syncTop(); renderEvents(); sfx('super'); toast('🎄 已领取圣诞限定皮 + 1500💎');
+            });
+            on('btn-claim-daily', 'click', () => {
+                const t = todayStr();
+                if (save.lastDailySupply === t) return toast('今天已经领取过星光补给啦！');
+                save.lastDailySupply = t; save.coins += 500;
+                persist(); syncTop(); renderEvents(); sfx('super'); toast('💎 已领取每日星光补给 +500💎');
             });
             on('btn-redeem', 'click', () => {
                 const inp = document.getElementById('redeem-input');
